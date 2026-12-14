@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fbf8f4">
-  <meta name="description" content="Explore products from Aesthetic Center DAUH.">
+  <meta name="description" content="Explore products from Dar Al Amal Aesthetic Center.">
   <title>Products | المنتجات</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Aesthetic Center DAUH">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-name">Aesthetic Center DAUH</span>
+      <a class="brand" id="brand-link" href="index.html" aria-label="مركز دار الأمل للتجميل">
+        <img class="brand-logo" src="images/dar-al-amal-logo.jpg" alt="">
+        <span class="brand-name" id="brand-name">مركز دار الأمل للتجميل</span>
       </a>
       <div class="header-actions">
         <nav class="site-nav" id="main-nav" aria-label="التنقل الرئيسي">
@@ -45,8 +45,18 @@
       <div class="footer-details">
         <span id="footer-address">لبنان، بعلبك، مستشفى دار الأمل الجامعي</span>
         <span id="footer-engineer">المهندس عبدالله صلح © 2026</span>
+        <a class="footer-phone" id="footer-phone" href="tel:+96170900088">اتصل بنا: +961 70 900 088</a>
       </div>
-      <a href="https://www.instagram.com/aestheticdaralamal" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <div class="footer-socials" id="footer-socials" aria-label="وسائل التواصل الاجتماعي">
+        <a id="instagram-link" href="https://www.instagram.com/aestheticdaralamal" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a id="facebook-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6h1.7V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.3v3h2.8v8h3.4Z"/></svg>
+          <span>Facebook</span>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -54,6 +64,10 @@
     const whatsappNumber = "96170900088";
     let currentLang = localStorage.getItem("lang") || "ar";
     let currentCategory = "all";
+    const siteName = {
+      ar: "مركز دار الأمل للتجميل",
+      en: "Dar Al Amal Aesthetic Center"
+    };
 
     const productCategories = [
       { cat: "all", ar: "كل المنتجات", en: "All products" },
@@ -126,15 +140,20 @@
       currentLang = lang;
       localStorage.setItem("lang", lang);
       const isArabic = lang === "ar";
+      const brandName = isArabic ? siteName.ar : siteName.en;
       document.documentElement.lang = lang;
       document.documentElement.dir = isArabic ? "rtl" : "ltr";
-      document.title = isArabic ? "المنتجات | Aesthetic Center DAUH" : "Products | Aesthetic Center DAUH";
+      document.title = isArabic
+        ? "المنتجات | مركز دار الأمل للتجميل"
+        : "Products | Dar Al Amal Aesthetic Center";
+      document.getElementById("brand-name").textContent = brandName;
+      document.getElementById("brand-link").setAttribute("aria-label", brandName);
       document.getElementById("main-nav").setAttribute("aria-label", isArabic ? "التنقل الرئيسي" : "Main navigation");
       document.getElementById("language-controls").setAttribute("aria-label", isArabic ? "اللغة" : "Language");
       document.getElementById("filters").setAttribute("aria-label", isArabic ? "فئات المنتجات" : "Product categories");
       document.getElementById("products").setAttribute("aria-label", isArabic ? "المنتجات" : "Products");
       document.getElementById("page-title").textContent = isArabic ? "المنتجات" : "Products";
-      document.getElementById("page-eyebrow").textContent = isArabic ? "مركز التجميل DAUH" : "Aesthetic Center DAUH";
+      document.getElementById("page-eyebrow").textContent = brandName;
       document.getElementById("nav-products").textContent = isArabic ? "المنتجات" : "Products";
       document.getElementById("nav-services").textContent = isArabic ? "الخدمات" : "Services";
       document.getElementById("back-link").textContent = isArabic ? "استكشف الخدمات" : "Explore services";
@@ -144,6 +163,12 @@
       document.getElementById("footer-engineer").textContent = isArabic
         ? "المهندس عبدالله صلح © 2026"
         : "Engineer Abdullah Solh © 2026";
+      document.getElementById("footer-phone").textContent = isArabic
+        ? "اتصل بنا: +961 70 900 088"
+        : "Call us: +961 70 900 088";
+      document.getElementById("footer-socials").setAttribute("aria-label", isArabic ? "وسائل التواصل الاجتماعي" : "Social media");
+      document.getElementById("instagram-link").setAttribute("aria-label", isArabic ? "إنستغرام" : "Instagram");
+      document.getElementById("facebook-link").setAttribute("aria-label", isArabic ? "فيسبوك" : "Facebook");
       document.querySelectorAll(".lang-switch button").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
       });
