@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8edf1"/>
+      <stop offset="1" stop-color="#f3e4de"/>
+    </linearGradient>
+    <linearGradient id="device" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#f8e9ee"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#8f6c76" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#background)"/>
+  <circle cx="950" cy="210" r="220" fill="#fff" opacity=".42"/>
+  <circle cx="180" cy="170" r="95" fill="#efd5de" opacity=".65"/>
+  <rect x="110" y="650" width="980" height="112" rx="56" fill="#e8cdd5"/>
+  <rect x="150" y="612" width="900" height="76" rx="38" fill="#fffaf8"/>
+  <path d="M420 575c78-64 176-111 279-119 88-7 157 28 225 66l111 61c37 20 47 53 29 78-18 25-50 29-83 12l-109-57c-58-30-109-40-166-27-75 18-145 66-218 101-36 17-70 2-81-27-10-28-4-62 13-88Z" fill="#e9bda9"/>
+  <path d="M427 582c77-60 176-104 272-111 87-6 153 29 218 64" fill="none" stroke="#d7a38f" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+  <g filter="url(#shadow)">
+    <rect x="126" y="282" width="246" height="330" rx="36" fill="url(#device)" stroke="#d8a8b7" stroke-width="10"/>
+    <rect x="160" y="320" width="178" height="102" rx="18" fill="#e5eef0"/>
+    <rect x="178" y="340" width="142" height="10" rx="5" fill="#9ab4b6"/>
+    <rect x="178" y="365" width="96" height="10" rx="5" fill="#b5c8c8"/>
+    <circle cx="190" cy="470" r="18" fill="#e98eaa"/>
+    <circle cx="248" cy="470" r="18" fill="#d7e5e3"/>
+    <rect x="166" y="520" width="166" height="54" rx="18" fill="#f4dce4"/>
+  </g>
+  <path d="M370 450c68 4 58 79 101 94l53 18" fill="none" stroke="#b98999" stroke-width="18" stroke-linecap="round"/>
+  <g transform="rotate(-24 506 561)" filter="url(#shadow)">
+    <rect x="457" y="449" width="98" height="186" rx="38" fill="url(#device)" stroke="#d8a8b7" stroke-width="9"/>
+    <rect x="472" y="590" width="68" height="60" rx="16" fill="#d991a8"/>
+    <rect x="488" y="642" width="36" height="27" rx="9" fill="#fff"/>
+  </g>
+  <path d="M522 645l36-31" stroke="#e983a2" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="566" cy="610" r="24" fill="#f5a2b9" opacity=".3"/>
+  <circle cx="566" cy="610" r="10" fill="#e97798"/>
+  <path d="M800 260c29-26 72-26 101 0" fill="none" stroke="#d8a8b7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M827 226c16-15 40-15 56 0" fill="none" stroke="#d8a8b7" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="855" cy="290" r="8" fill="#d8a8b7"/>
+</svg>
