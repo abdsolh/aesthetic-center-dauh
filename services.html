@@ -1,197 +1,121 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services | الخدمات</title>
-<style>
-body {
-  margin:0;
-  font-family: Arial, sans-serif;
-  background: #fafafa;
-  direction: ltr; /* ثابت */
-}
-
-/* Header */
-header {
-  background: linear-gradient(135deg, #f3d6df, #fbe9ee);
-  padding: 20px;
-  text-align: center;
-}
-
-.lang-switch button {
-  margin: 5px;
-  padding: 6px 14px;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  font-weight: bold;
-}
-
-.back-button {
-  margin-top:10px;
-  padding:6px 14px;
-  border:none;
-  border-radius:12px;
-  background:#e91e63;
-  color:#fff;
-  font-weight:bold;
-  cursor:pointer;
-  box-shadow:0 2px 6px rgba(0,0,0,0.2);
-}
-
-/* Grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 15px;
-  padding: 20px;
-}
-
-.service {
-  background: #fff;
-  border-radius: 18px;
-  padding: 12px;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  display: flex;
-  flex-direction: column;
-}
-
-.service img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 12px;
-  background: #f7f1eb;
-}
-
-.service h3 {
-  margin: 8px 0 4px;
-}
-
-.service p {
-  font-size: 14px;
-  color: #555;
-  margin: 4px 0;
-}
-
-.price {
-  color: #e91e63;
-  font-weight: bold;
-}
-
-.whatsapp {
-  margin-top: auto;
-  padding: 10px;
-  background: #25D366;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-/* Footer */
-footer {
-  text-align: center;
-  font-size: 12px;
-  color: #555;
-  padding: 12px 0;
-  background: #f1f1f1;
-  margin-top: 20px;
-}
-
-footer a {
-  color: #e91e63;
-  text-decoration: none;
-  margin-left: 5px;
-}
-
-footer a:hover {
-  text-decoration: underline;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8f4">
+  <meta name="description" content="Explore services from Aesthetic Center DAUH.">
+  <title>Services | الخدمات</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header>
-  <h1>Aesthetic Center DAUH | <span id="page-title">الخدمات</span></h1>
-  <div class="lang-switch">
-    <button onclick="setLang('ar')">AR</button>
-    <button onclick="setLang('en')">EN</button>
-  </div>
-  <button class="back-button" onclick="location.href='products.html'" id="back-button">
-    الرجوع إلى المنتجات
-  </button>
-</header>
-
-<div class="grid" id="services"></div>
-
-<script>
-const whatsappNumber = "96170900088";
-let currentLang = localStorage.getItem("lang") || "ar";
-
-/* Services */
-const services = [
-  {ar:"جلسة ليزر", en:"Laser Session", dar:"إزالة الشعر بالليزر", den:"Laser hair removal", price:"50$", img:"images/services/laser-session.svg"},
-  {ar:"جلسة عناية بالبشرة", en:"Skin Care Session", dar:"تنظيف البشرة وتغذيتها", den:"Face cleansing & nourishment", price:"45$", img:"images/services/skin-care-session.jpg"},
-  {ar:"جلسة سبا", en:"Spa Session", dar:"استرخاء وتجديد", den:"Relaxation & renewal", price:"60$", img:"images/services/spa-session.jpg"},
-  {ar:"بوتوكس", en:"Botox", dar:"تجميل وتنعيم", den:"Beauty & smoothing", price:"120$", img:"images/services/botox.jpg"},
-  {ar:"فيلر", en:"Filler", dar:"ملء خطوط وتجاعيد", den:"Lines & wrinkles filling", price:"110$", img:"images/services/filler.jpg"}
-];
-
-/* Render Services */
-function render() {
-  const container = document.getElementById("services");
-  container.innerHTML = "";
-
-  services.forEach(s=>{
-    const name = currentLang==="ar"?s.ar:s.en;
-    const desc = currentLang==="ar"?s.dar:s.den;
-    const msg = currentLang==="ar"
-      ? `مرحبا، أود الاستفسار عن الخدمة: ${s.ar}`
-      : `Hello, I would like to ask about the service: ${s.en}`;
-
-    container.innerHTML += `
-      <div class="service">
-        <img src="${s.img}" alt="${name}" loading="lazy" decoding="async">
-        <h3>${name}</h3>
-        <p>${desc}</p>
-        <p class="price">${s.price}</p>
-        <a class="whatsapp" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank">
-          ${currentLang==="ar"?"تواصل عبر واتساب":"Contact via WhatsApp"}
-        </a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Aesthetic Center DAUH">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Aesthetic Center DAUH</span>
+      </a>
+      <div class="header-actions">
+        <nav class="site-nav" id="main-nav" aria-label="التنقل الرئيسي">
+          <a href="products.html" id="nav-products">المنتجات</a>
+          <a href="services.html" aria-current="page" id="nav-services">الخدمات</a>
+        </nav>
+        <div class="lang-switch" id="language-controls" role="group" aria-label="اللغة">
+          <button type="button" data-lang="ar" onclick="setLang('ar')" aria-pressed="true">AR</button>
+          <button type="button" data-lang="en" onclick="setLang('en')" aria-pressed="false">EN</button>
+        </div>
       </div>
-    `;
-  });
-}
+    </div>
+  </header>
 
-/* Language */
-function setLang(lang){
-  currentLang = lang;
-  localStorage.setItem("lang", lang);
+  <main class="page-main">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow" id="page-eyebrow">Aesthetic Center DAUH</p>
+      <h1 class="page-title" id="page-title">الخدمات</h1>
+    </section>
+    <section class="catalog-grid" id="services" aria-label="الخدمات"></section>
+    <div class="page-back">
+      <a class="back-link" href="products.html" id="back-link">استكشف المنتجات</a>
+    </div>
+  </main>
 
-  // تحديث النصوص الديناميكية
-  document.getElementById("page-title").textContent = lang==="ar" ? "الخدمات" : "Services";
-  document.getElementById("back-button").textContent = lang==="ar" ? "الرجوع إلى المنتجات" : "Back to Products";
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-details">
+        <span id="footer-address">لبنان، بعلبك، مستشفى دار الأمل الجامعي</span>
+        <span id="footer-engineer">المهندس عبدالله صلح © 2026</span>
+      </div>
+      <a href="https://www.instagram.com/aestheticdaralamal" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </div>
+  </footer>
 
-  render();
-}
+  <script>
+    const whatsappNumber = "96170900088";
+    let currentLang = localStorage.getItem("lang") || "ar";
 
-/* Init */
-setLang(currentLang);
-</script>
+    const services = [
+      { ar: "جلسة ليزر", en: "Laser Session", dar: "إزالة الشعر بالليزر", den: "Laser hair removal", price: "50$", img: "images/services/laser-session.svg" },
+      { ar: "جلسة عناية بالبشرة", en: "Skin Care Session", dar: "تنظيف البشرة وتغذيتها", den: "Face cleansing & nourishment", price: "45$", img: "images/services/skin-care-session.jpg" },
+      { ar: "جلسة سبا", en: "Spa Session", dar: "استرخاء وتجديد", den: "Relaxation & renewal", price: "60$", img: "images/services/spa-session.jpg" },
+      { ar: "بوتوكس", en: "Botox", dar: "تجميل وتنعيم", den: "Beauty & smoothing", price: "120$", img: "images/services/botox.jpg" },
+      { ar: "فيلر", en: "Filler", dar: "ملء خطوط وتجاعيد", den: "Lines & wrinkles filling", price: "110$", img: "images/services/filler.jpg" }
+    ];
 
-<footer>
-  Address Lebanon Baalbeck, Dar Alamal University Hospital<br>
-  Engineer Abdullah Solh © 2026<br>
-  <a href="https://www.instagram.com/aestheticdaralamal" target="_blank">📸 Instagram</a>
-</footer>
+    function renderServices() {
+      const container = document.getElementById("services");
+      container.replaceChildren();
+      services.forEach((service) => {
+        const name = currentLang === "ar" ? service.ar : service.en;
+        const description = currentLang === "ar" ? service.dar : service.den;
+        const message = currentLang === "ar"
+          ? `مرحبا، أود الاستفسار عن الخدمة: ${service.ar}`
+          : `Hello, I would like to ask about the service: ${service.en}`;
+        const card = document.createElement("article");
+        card.className = "catalog-card";
+        card.innerHTML = `
+          <div class="card-media">
+            <img src="${service.img}" alt="${name}" loading="lazy" decoding="async">
+          </div>
+          <div class="card-content">
+            <h2>${name}</h2>
+            <p class="card-description">${description}</p>
+            <p class="card-price">${service.price}</p>
+            <a class="whatsapp-link" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">
+              ${currentLang === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp"}
+            </a>
+          </div>`;
+        container.appendChild(card);
+      });
+    }
 
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("lang", lang);
+      const isArabic = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.title = isArabic ? "الخدمات | Aesthetic Center DAUH" : "Services | Aesthetic Center DAUH";
+      document.getElementById("main-nav").setAttribute("aria-label", isArabic ? "التنقل الرئيسي" : "Main navigation");
+      document.getElementById("language-controls").setAttribute("aria-label", isArabic ? "اللغة" : "Language");
+      document.getElementById("services").setAttribute("aria-label", isArabic ? "الخدمات" : "Services");
+      document.getElementById("page-title").textContent = isArabic ? "الخدمات" : "Services";
+      document.getElementById("page-eyebrow").textContent = isArabic ? "مركز التجميل DAUH" : "Aesthetic Center DAUH";
+      document.getElementById("nav-products").textContent = isArabic ? "المنتجات" : "Products";
+      document.getElementById("nav-services").textContent = isArabic ? "الخدمات" : "Services";
+      document.getElementById("back-link").textContent = isArabic ? "استكشف المنتجات" : "Explore products";
+      document.getElementById("footer-address").textContent = isArabic
+        ? "لبنان، بعلبك، مستشفى دار الأمل الجامعي"
+        : "Address Lebanon Baalbeck, Dar Alamal University Hospital";
+      document.getElementById("footer-engineer").textContent = isArabic
+        ? "المهندس عبدالله صلح © 2026"
+        : "Engineer Abdullah Solh © 2026";
+      document.querySelectorAll(".lang-switch button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+      });
+      renderServices();
+    }
+
+    setLang(currentLang);
+  </script>
 </body>
 </html>
