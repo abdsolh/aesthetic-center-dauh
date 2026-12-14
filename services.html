@@ -135,11 +135,11 @@ let currentLang = localStorage.getItem("lang") || "ar";
 
 /* Services */
 const services = [
-  {ar:"جلسة ليزر", en:"Laser Session", dar:"إزالة الشعر بالليزر", den:"Laser hair removal", price:"50$", img:"images/service1.jpg"},
-  {ar:"جلسة عناية بالبشرة", en:"Skin Care Session", dar:"تنظيف البشرة وتغذيتها", den:"Face cleansing & nourishment", price:"45$", img:"images/service2.jpg"},
-  {ar:"جلسة سبا", en:"Spa Session", dar:"استرخاء وتجديد", den:"Relaxation & renewal", price:"60$", img:"images/service3.jpg"},
-  {ar:"بوتوكس", en:"Botox", dar:"تجميل وتنعيم", den:"Beauty & smoothing", price:"120$", img:"images/service4.jpg"},
-  {ar:"فيلر", en:"Filler", dar:"ملء خطوط وتجاعيد", den:"Lines & wrinkles filling", price:"110$", img:"images/service5.jpg"}
+  {ar:"جلسة ليزر", en:"Laser Session", dar:"إزالة الشعر بالليزر", den:"Laser hair removal", price:"50$", img:"images/services/laser-session.jpg"},
+  {ar:"جلسة عناية بالبشرة", en:"Skin Care Session", dar:"تنظيف البشرة وتغذيتها", den:"Face cleansing & nourishment", price:"45$", img:"images/services/skin-care-session.jpg"},
+  {ar:"جلسة سبا", en:"Spa Session", dar:"استرخاء وتجديد", den:"Relaxation & renewal", price:"60$", img:"images/services/spa-session.jpg"},
+  {ar:"بوتوكس", en:"Botox", dar:"تجميل وتنعيم", den:"Beauty & smoothing", price:"120$", img:"images/services/botox.jpg"},
+  {ar:"فيلر", en:"Filler", dar:"ملء خطوط وتجاعيد", den:"Lines & wrinkles filling", price:"110$", img:"images/services/filler.jpg"}
 ];
 
 /* Render Services */
@@ -156,7 +156,7 @@ function render() {
 
     container.innerHTML += `
       <div class="service">
-        <img src="${s.img}" onerror="this.src='https://via.placeholder.com/140'">
+        <img src="${s.img}" alt="${name}" loading="lazy" decoding="async">
         <h3>${name}</h3>
         <p>${desc}</p>
         <p class="price">${s.price}</p>
@@ -187,7 +187,8 @@ setLang(currentLang);
 <footer>
   Address Lebanon Baalbeck, Dar Alamal University Hospital<br>
   Engineer Abdullah Solh © 2026<br>
-  <a href="https://www.instagram.com/aestheticdaralamal" target="_blank">📸 Instagram</a>
+  <a href="https://www.instagram.com/aestheticdaralamal" target="_blank">📸 Instagram</a><br>
+  <a href="image-credits.html">Image credits / مصادر الصور</a>
 </footer>
 
 </body>
