@@ -1,245 +1,157 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Products | المنتجات</title>
-<style>
-body {
-  margin:0;
-  font-family: Arial, sans-serif;
-  background: #fafafa;
-  direction: ltr; /* ثابت */
-}
-
-/* Header */
-header {
-  background: linear-gradient(135deg, #f3d6df, #fbe9ee);
-  padding: 20px;
-  text-align: center;
-}
-
-.lang-switch button {
-  margin: 5px;
-  padding: 6px 14px;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  font-weight: bold;
-}
-
-.back-button {
-  margin-top:10px;
-  padding:6px 14px;
-  border:none;
-  border-radius:12px;
-  background:#e91e63;
-  color:#fff;
-  font-weight:bold;
-  cursor:pointer;
-  box-shadow:0 2px 6px rgba(0,0,0,0.2);
-}
-
-/* Filters */
-.filters {
-  text-align: center;
-  margin: 10px;
-}
-.filters button {
-  margin: 5px;
-  padding: 6px 14px;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-  background: gold;
-  color: #000;
-  font-weight: bold;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
-
-/* Grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 15px;
-  padding: 20px;
-}
-
-.product {
-  background: #fff;
-  border-radius: 18px;
-  padding: 12px;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  display: flex;
-  flex-direction: column;
-}
-
-.product img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 12px;
-  background: #f7f1eb;
-}
-
-.product img.contain {
-  object-fit: contain;
-  padding: 8px;
-}
-
-.product h3 {
-  margin: 8px 0 4px;
-}
-
-.product p {
-  font-size: 14px;
-  color: #555;
-  margin: 4px 0;
-}
-
-.price {
-  color: #e91e63;
-  font-weight: bold;
-}
-
-.whatsapp {
-  margin-top: auto;
-  padding: 10px;
-  background: #25D366;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-/* Footer */
-footer {
-  text-align: center;
-  font-size: 12px;
-  color: #555;
-  padding: 12px 0;
-  background: #f1f1f1;
-  margin-top: 20px;
-}
-
-footer a {
-  color: #e91e63;
-  text-decoration: none;
-  margin-left: 5px;
-}
-
-footer a:hover {
-  text-decoration: underline;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8f4">
+  <meta name="description" content="Explore products from Aesthetic Center DAUH.">
+  <title>Products | المنتجات</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header>
-  <h1>Aesthetic Center DAUH | <span id="page-title">المنتجات</span></h1>
-  <div class="lang-switch">
-    <button onclick="setLang('ar')">AR</button>
-    <button onclick="setLang('en')">EN</button>
-  </div>
-  <button class="back-button" onclick="location.href='services.html'" id="back-button">
-    الرجوع إلى الخدمات
-  </button>
-</header>
-
-<div class="filters" id="filters"></div>
-<div class="grid" id="products"></div>
-
-<script>
-const whatsappNumber = "96170900088";
-let currentLang = localStorage.getItem("lang") || "ar";
-let currentCategory = "all";
-
-/* Categories */
-const productCategories = [
-  {cat:"cream", ar:"كريمات", en:"Creams"},
-  {cat:"serum", ar:"سيروم", en:"Serums"},
-  {cat:"cleanser", ar:"غسول", en:"Cleansers"},
-  {cat:"mask", ar:"ماسكات", en:"Masks"},
-  {cat:"sunscreen", ar:"حماية من الشمس", en:"Sunscreens"}
-];
-
-/* Products */
-const products = [
-  {cat:"cream", ar:"كريم ترطيب", en:"Moisturizing Cream", dar:"ترطيب عميق للبشرة", den:"Deep hydration", price:"25$", img:"images/products/moisturizer.jpg"},
-  {cat:"cream", ar:"كريم تفتيح", en:"Brightening Cream", dar:"تفتيح البشرة", den:"Skin brightening", price:"28$", img:"images/products/brightening-cream.jpg"},
-  {cat:"serum", ar:"سيروم فيتامين C", en:"Vitamin C Serum", dar:"إشراقة ونضارة", den:"Glow boost", price:"35$", img:"images/products/vitamin-c-serum.jpg"},
-  {cat:"cleanser", ar:"غسول وجه", en:"Facial Cleanser", dar:"تنظيف لطيف", den:"Gentle cleansing", price:"18$", img:"images/products/facial-cleanser.jpg"},
-  {cat:"mask", ar:"ماسك طين", en:"Clay Mask", dar:"تنظيف عميق", den:"Deep cleansing", price:"26$", img:"images/products/clay-mask.svg"},
-  {cat:"sunscreen", ar:"واقي شمس SPF50", en:"Sunscreen SPF50", dar:"حماية كاملة من الشمس", den:"Full sun protection", price:"22$", img:"images/products/sunscreen.jpg", imgClass:"contain"}
-];
-
-/* Render Products */
-function render() {
-  const container = document.getElementById("products");
-  container.innerHTML = "";
-  const filtered = currentCategory==="all" ? products : products.filter(p=>p.cat===currentCategory);
-
-  filtered.forEach(p=>{
-    const name = currentLang==="ar"?p.ar:p.en;
-    const desc = currentLang==="ar"?p.dar:p.den;
-    const msg = currentLang==="ar" 
-      ? `مرحبا، أود الاستفسار عن المنتج: ${p.ar}`
-      : `Hello, I would like to ask about the product: ${p.en}`;
-
-    container.innerHTML += `
-      <div class="product">
-        <img class="${p.imgClass || ""}" src="${p.img}" alt="${name}" loading="lazy" decoding="async">
-        <h3>${name}</h3>
-        <p>${desc}</p>
-        <p class="price">${p.price}</p>
-        <a class="whatsapp" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank">
-          ${currentLang==="ar"?"تواصل عبر واتساب":"Contact via WhatsApp"}
-        </a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Aesthetic Center DAUH">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Aesthetic Center DAUH</span>
+      </a>
+      <div class="header-actions">
+        <nav class="site-nav" id="main-nav" aria-label="التنقل الرئيسي">
+          <a href="products.html" aria-current="page" id="nav-products">المنتجات</a>
+          <a href="services.html" id="nav-services">الخدمات</a>
+        </nav>
+        <div class="lang-switch" id="language-controls" role="group" aria-label="اللغة">
+          <button type="button" data-lang="ar" onclick="setLang('ar')" aria-pressed="true">AR</button>
+          <button type="button" data-lang="en" onclick="setLang('en')" aria-pressed="false">EN</button>
+        </div>
       </div>
-    `;
-  });
-}
+    </div>
+  </header>
 
-/* Render Filters */
-function renderFilters(){
-  const container = document.getElementById("filters");
-  container.innerHTML = "";
-  productCategories.forEach(cat=>{
-    const btn = document.createElement("button");
-    btn.innerText = currentLang==="ar"?cat.ar:cat.en;
-    btn.onclick = ()=>{ currentCategory=cat.cat; render(); };
-    container.appendChild(btn);
-  });
-}
+  <main class="page-main">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow" id="page-eyebrow">Aesthetic Center DAUH</p>
+      <h1 class="page-title" id="page-title">المنتجات</h1>
+    </section>
+    <div class="filters" id="filters" role="group" aria-label="فئات المنتجات"></div>
+    <section class="catalog-grid" id="products" aria-label="المنتجات"></section>
+    <div class="page-back">
+      <a class="back-link" href="services.html" id="back-link">استكشف الخدمات</a>
+    </div>
+  </main>
 
-/* Language */
-function setLang(lang){
-  currentLang = lang;
-  localStorage.setItem("lang", lang);
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-details">
+        <span id="footer-address">لبنان، بعلبك، مستشفى دار الأمل الجامعي</span>
+        <span id="footer-engineer">المهندس عبدالله صلح © 2026</span>
+      </div>
+      <a href="https://www.instagram.com/aestheticdaralamal" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </div>
+  </footer>
 
-  // تحديث نصوص ديناميكية فقط
-  document.getElementById("page-title").textContent = lang==="ar" ? "المنتجات" : "Products";
-  document.getElementById("back-button").textContent = lang==="ar" ? "الرجوع إلى الخدمات" : "Back to Services";
+  <script>
+    const whatsappNumber = "96170900088";
+    let currentLang = localStorage.getItem("lang") || "ar";
+    let currentCategory = "all";
 
-  render();
-  renderFilters();
-}
+    const productCategories = [
+      { cat: "all", ar: "كل المنتجات", en: "All products" },
+      { cat: "cream", ar: "كريمات", en: "Creams" },
+      { cat: "serum", ar: "سيروم", en: "Serums" },
+      { cat: "cleanser", ar: "غسول", en: "Cleansers" },
+      { cat: "mask", ar: "ماسكات", en: "Masks" },
+      { cat: "sunscreen", ar: "حماية من الشمس", en: "Sunscreens" }
+    ];
 
-/* Init */
-renderFilters();
-setLang(currentLang);
-</script>
+    const products = [
+      { cat: "cream", ar: "كريم ترطيب", en: "Moisturizing Cream", dar: "ترطيب عميق للبشرة", den: "Deep hydration", price: "25$", img: "images/products/moisturizer.jpg" },
+      { cat: "cream", ar: "كريم تفتيح", en: "Brightening Cream", dar: "تفتيح البشرة", den: "Skin brightening", price: "28$", img: "images/products/brightening-cream.jpg" },
+      { cat: "serum", ar: "سيروم فيتامين C", en: "Vitamin C Serum", dar: "إشراقة ونضارة", den: "Glow boost", price: "35$", img: "images/products/vitamin-c-serum.jpg" },
+      { cat: "cleanser", ar: "غسول وجه", en: "Facial Cleanser", dar: "تنظيف لطيف", den: "Gentle cleansing", price: "18$", img: "images/products/facial-cleanser.jpg" },
+      { cat: "mask", ar: "ماسك طين", en: "Clay Mask", dar: "تنظيف عميق", den: "Deep cleansing", price: "26$", img: "images/products/clay-mask.svg" },
+      { cat: "sunscreen", ar: "واقي شمس SPF50", en: "Sunscreen SPF50", dar: "حماية كاملة من الشمس", den: "Full sun protection", price: "22$", img: "images/products/sunscreen.jpg", imgClass: "contain" }
+    ];
 
-<footer>
-  Address Lebanon Baalbeck, Dar Alamal University Hospital<br>
-  Engineer Abdullah Solh © 2026<br>
-  <a href="https://www.instagram.com/aestheticdaralamal" target="_blank">📸 Instagram</a>
-</footer>
+    function renderProducts() {
+      const container = document.getElementById("products");
+      const filtered = currentCategory === "all"
+        ? products
+        : products.filter((product) => product.cat === currentCategory);
+      container.replaceChildren();
 
+      filtered.forEach((product) => {
+        const name = currentLang === "ar" ? product.ar : product.en;
+        const description = currentLang === "ar" ? product.dar : product.den;
+        const message = currentLang === "ar"
+          ? `مرحبا، أود الاستفسار عن المنتج: ${product.ar}`
+          : `Hello, I would like to ask about the product: ${product.en}`;
+        const card = document.createElement("article");
+        card.className = "catalog-card";
+        card.innerHTML = `
+          <div class="card-media">
+            <img class="${product.imgClass || ""}" src="${product.img}" alt="${name}" loading="lazy" decoding="async">
+          </div>
+          <div class="card-content">
+            <h2>${name}</h2>
+            <p class="card-description">${description}</p>
+            <p class="card-price">${product.price}</p>
+            <a class="whatsapp-link" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">
+              ${currentLang === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp"}
+            </a>
+          </div>`;
+        container.appendChild(card);
+      });
+    }
+
+    function renderFilters() {
+      const container = document.getElementById("filters");
+      container.replaceChildren();
+      productCategories.forEach((category) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter-button";
+        button.textContent = currentLang === "ar" ? category.ar : category.en;
+        button.setAttribute("aria-pressed", String(currentCategory === category.cat));
+        button.addEventListener("click", () => {
+          currentCategory = category.cat;
+          renderFilters();
+          renderProducts();
+        });
+        container.appendChild(button);
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("lang", lang);
+      const isArabic = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.title = isArabic ? "المنتجات | Aesthetic Center DAUH" : "Products | Aesthetic Center DAUH";
+      document.getElementById("main-nav").setAttribute("aria-label", isArabic ? "التنقل الرئيسي" : "Main navigation");
+      document.getElementById("language-controls").setAttribute("aria-label", isArabic ? "اللغة" : "Language");
+      document.getElementById("filters").setAttribute("aria-label", isArabic ? "فئات المنتجات" : "Product categories");
+      document.getElementById("products").setAttribute("aria-label", isArabic ? "المنتجات" : "Products");
+      document.getElementById("page-title").textContent = isArabic ? "المنتجات" : "Products";
+      document.getElementById("page-eyebrow").textContent = isArabic ? "مركز التجميل DAUH" : "Aesthetic Center DAUH";
+      document.getElementById("nav-products").textContent = isArabic ? "المنتجات" : "Products";
+      document.getElementById("nav-services").textContent = isArabic ? "الخدمات" : "Services";
+      document.getElementById("back-link").textContent = isArabic ? "استكشف الخدمات" : "Explore services";
+      document.getElementById("footer-address").textContent = isArabic
+        ? "لبنان، بعلبك، مستشفى دار الأمل الجامعي"
+        : "Address Lebanon Baalbeck, Dar Alamal University Hospital";
+      document.getElementById("footer-engineer").textContent = isArabic
+        ? "المهندس عبدالله صلح © 2026"
+        : "Engineer Abdullah Solh © 2026";
+      document.querySelectorAll(".lang-switch button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+      });
+      renderFilters();
+      renderProducts();
+    }
+
+    setLang(currentLang);
+  </script>
 </body>
 </html>

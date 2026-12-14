@@ -1,119 +1,87 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aesthetic Center DAUH</title>
-<style>
-body {
-  margin:0;
-  font-family: Arial, sans-serif;
-  background: #fafafa;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  direction: ltr; /* ثابتة، ما تتغير */
-}
-
-header {
-  background: linear-gradient(135deg, #f3d6df, #fbe9ee);
-  padding: 20px;
-  text-align: center;
-}
-
-.lang-switch button {
-  margin: 5px;
-  padding: 6px 14px;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  font-weight: bold;
-}
-
-.main-content {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 200px);
-  gap: 40px;
-}
-
-.grid button {
-  padding: 40px;
-  font-size: 20px;
-  font-weight: bold;
-  border-radius: 20px;
-  border: none;
-  cursor: pointer;
-  background: gold;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  transition: transform 0.2s;
-}
-
-.grid button:hover {
-  transform: scale(1.05);
-}
-
-footer {
-  text-align: center;
-  font-size: 12px;
-  color: #555;
-  padding: 12px 0;
-  background: #f1f1f1;
-}
-footer a {
-  color:#e91e63;
-  text-decoration:none;
-  margin-left:5px;
-}
-footer a:hover { text-decoration:underline; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8f4">
+  <meta name="description" content="Aesthetic Center DAUH — products and services.">
+  <title>Aesthetic Center DAUH</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Aesthetic Center DAUH">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Aesthetic Center DAUH</span>
+      </a>
+      <div class="header-actions">
+        <nav class="site-nav" id="main-nav" aria-label="التنقل الرئيسي">
+          <a href="products.html" id="nav-products">المنتجات</a>
+          <a href="services.html" id="nav-services">الخدمات</a>
+        </nav>
+        <div class="lang-switch" id="language-controls" role="group" aria-label="اللغة">
+          <button type="button" data-lang="ar" onclick="setLang('ar')" aria-pressed="true">AR</button>
+          <button type="button" data-lang="en" onclick="setLang('en')" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<header>
-  <h1>Aesthetic Center DAUH</h1> <!-- ثابت بالإنجليزية -->
-  <div class="lang-switch">
-    <button onclick="setLang('ar')">AR</button>
-    <button onclick="setLang('en')">EN</button>
-  </div>
-</header>
+  <main class="page-main home-main">
+    <section class="page-intro home-intro" aria-labelledby="home-title">
+      <p class="eyebrow" id="home-eyebrow">Aesthetic Center</p>
+      <h1 class="page-title" id="home-title">Aesthetic Center DAUH</h1>
+    </section>
+    <nav class="home-links" id="home-links" aria-label="تصفّح">
+      <a class="home-link" href="products.html">
+        <span class="home-link-label" id="products-label">Discover</span>
+        <span class="home-link-title"><span id="btn-products">المنتجات</span><span class="home-link-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="home-link" href="services.html">
+        <span class="home-link-label" id="services-label">Discover</span>
+        <span class="home-link-title"><span id="btn-services">الخدمات</span><span class="home-link-arrow" aria-hidden="true">↗</span></span>
+      </a>
+    </nav>
+  </main>
 
-<div class="main-content">
-  <div class="grid">
-    <button id="btn-products" onclick="location.href='products.html'">Products | المنتجات</button>
-    <button id="btn-services" onclick="location.href='services.html'">Services | الخدمات</button>
-  </div>
-</div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-details">
+        <span id="footer-address">لبنان، بعلبك، مستشفى دار الأمل الجامعي</span>
+        <span id="footer-engineer">المهندس عبدالله صلح © 2026</span>
+      </div>
+      <a href="https://www.instagram.com/aestheticdaralamal" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </div>
+  </footer>
 
-<footer>
-  <span id="footer-address">Address Lebanon Baalbeck, Dar Alamal University Hospital</span><br>
-  <span id="footer-engineer">Engineer Abdullah Solh © 2026</span><br>
-  <a href="https://www.instagram.com/aestheticdaralamal" target="_blank">📸 Instagram</a>
-</footer>
+  <script>
+    function setLang(lang) {
+      const isArabic = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.getElementById("main-nav").setAttribute("aria-label", isArabic ? "التنقل الرئيسي" : "Main navigation");
+      document.getElementById("language-controls").setAttribute("aria-label", isArabic ? "اللغة" : "Language");
+      document.getElementById("home-links").setAttribute("aria-label", isArabic ? "تصفّح" : "Explore");
+      document.getElementById("nav-products").textContent = isArabic ? "المنتجات" : "Products";
+      document.getElementById("nav-services").textContent = isArabic ? "الخدمات" : "Services";
+      document.getElementById("btn-products").textContent = isArabic ? "المنتجات" : "Products";
+      document.getElementById("btn-services").textContent = isArabic ? "الخدمات" : "Services";
+      document.getElementById("products-label").textContent = isArabic ? "تصفّح" : "Discover";
+      document.getElementById("services-label").textContent = isArabic ? "تصفّح" : "Discover";
+      document.getElementById("footer-address").textContent = isArabic
+        ? "لبنان، بعلبك، مستشفى دار الأمل الجامعي"
+        : "Address Lebanon Baalbeck, Dar Alamal University Hospital";
+      document.getElementById("footer-engineer").textContent = isArabic
+        ? "المهندس عبدالله صلح © 2026"
+        : "Engineer Abdullah Solh © 2026";
+      document.querySelectorAll(".lang-switch button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+      });
+      localStorage.setItem("lang", lang);
+    }
 
-<script>
-function setLang(lang){
-  if(lang === "ar"){
-    document.getElementById("btn-products").textContent = "المنتجات";
-    document.getElementById("btn-services").textContent = "الخدمات";
-    document.getElementById("footer-address").textContent = "لبنان، بعلبك، مستشفى دار الأمل الجامعي";
-    document.getElementById("footer-engineer").textContent = "المهندس عبدالله صلح © 2026";
-  } else {
-    document.getElementById("btn-products").textContent = "Products";
-    document.getElementById("btn-services").textContent = "Services";
-    document.getElementById("footer-address").textContent = "Address Lebanon Baalbeck, Dar Alamal University Hospital";
-    document.getElementById("footer-engineer").textContent = "Engineer Abdullah Solh © 2026";
-  }
-}
-</script>
-
+    setLang(localStorage.getItem("lang") || "ar");
+  </script>
 </body>
 </html>
