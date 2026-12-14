@@ -226,6 +226,7 @@ button:focus-visible {
 }
 
 .home-link {
+  --home-card-image: none;
   position: relative;
   min-height: 190px;
   display: flex;
@@ -235,10 +236,30 @@ button:focus-visible {
   padding: clamp(24px, 4vw, 38px);
   border: 1px solid var(--color-border);
   border-radius: 22px;
-  background: var(--color-surface);
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(to right, rgba(255, 253, 250, 0.9), rgba(255, 253, 250, 0.58)),
+    var(--home-card-image);
+  background-position: center, 68% center;
+  background-size: cover;
   box-shadow: var(--shadow-card);
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.home-link--products {
+  --home-card-image: url("images/products/vitamin-c-serum.jpg");
+}
+
+.home-link--services {
+  --home-card-image: url("images/services/skin-care-session.jpg");
+}
+
+[dir="rtl"] .home-link {
+  background-image:
+    linear-gradient(to left, rgba(255, 253, 250, 0.9), rgba(255, 253, 250, 0.58)),
+    var(--home-card-image);
+  background-position: center, 32% center;
 }
 
 .home-link::after {
@@ -277,6 +298,24 @@ button:focus-visible {
   font-size: clamp(23px, 3vw, 32px);
   font-weight: 500;
   line-height: 1.2;
+}
+
+.home-link-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.home-link-primary {
+  font-size: inherit;
+}
+
+.home-link-secondary {
+  color: var(--color-muted);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 .home-link-arrow {
@@ -639,6 +678,10 @@ button:focus-visible {
 
   .home-link {
     min-height: 150px;
+  }
+
+  .home-link-secondary {
+    font-size: 14px;
   }
 
   .catalog-grid {
