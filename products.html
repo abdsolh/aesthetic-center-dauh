@@ -78,10 +78,17 @@ header {
 }
 
 .product img {
-  width: 140px;
-  height: 140px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 12px;
+  background: #f7f1eb;
+}
+
+.product img.contain {
+  object-fit: contain;
+  padding: 8px;
 }
 
 .product h3 {
@@ -168,7 +175,7 @@ const products = [
   {cat:"serum", ar:"سيروم فيتامين C", en:"Vitamin C Serum", dar:"إشراقة ونضارة", den:"Glow boost", price:"35$", img:"images/products/vitamin-c-serum.jpg"},
   {cat:"cleanser", ar:"غسول وجه", en:"Facial Cleanser", dar:"تنظيف لطيف", den:"Gentle cleansing", price:"18$", img:"images/products/facial-cleanser.jpg"},
   {cat:"mask", ar:"ماسك طين", en:"Clay Mask", dar:"تنظيف عميق", den:"Deep cleansing", price:"26$", img:"images/products/clay-mask.jpg"},
-  {cat:"sunscreen", ar:"واقي شمس SPF50", en:"Sunscreen SPF50", dar:"حماية كاملة من الشمس", den:"Full sun protection", price:"22$", img:"images/products/sunscreen.jpg"}
+  {cat:"sunscreen", ar:"واقي شمس SPF50", en:"Sunscreen SPF50", dar:"حماية كاملة من الشمس", den:"Full sun protection", price:"22$", img:"images/products/sunscreen.jpg", imgClass:"contain"}
 ];
 
 /* Render Products */
@@ -186,7 +193,7 @@ function render() {
 
     container.innerHTML += `
       <div class="product">
-        <img src="${p.img}" alt="${name}" loading="lazy" decoding="async">
+        <img class="${p.imgClass || ""}" src="${p.img}" alt="${name}" loading="lazy" decoding="async">
         <h3>${name}</h3>
         <p>${desc}</p>
         <p class="price">${p.price}</p>
