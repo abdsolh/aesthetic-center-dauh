@@ -1,0 +1,7 @@
+{
+  "name": "aesthetic-center-dauh",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
