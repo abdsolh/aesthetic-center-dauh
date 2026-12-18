@@ -66,35 +66,14 @@
     </nav>
     <section class="social-section" aria-labelledby="social-title">
       <div class="page-intro">
-        <p class="eyebrow" id="social-eyebrow">Social media</p>
-        <h2 class="section-title" id="social-title">عروض ومنشورات المركز</h2>
+        <p class="eyebrow" id="social-eyebrow">Instagram</p>
+        <h2 class="section-title" id="social-title">آخر منشورين على Instagram</h2>
       </div>
       <div class="social-posts">
         <article class="social-post">
-          <h3 class="social-post-title" id="facebook-post-title">Facebook</h3>
-          <div class="social-feed-frame social-feed-frame--facebook">
-            <iframe
-              id="facebook-feed"
-              title="Latest public posts from Dar Al Amal Aesthetic Center on Facebook"
-              src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FDarAlAmalAestheticCenter&amp;tabs=timeline&amp;width=500&amp;height=700&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=true&amp;show_facepile=false"
-              width="500"
-              height="700"
-              loading="lazy"
-              scrolling="no"
-              referrerpolicy="strict-origin-when-cross-origin"
-              style="border: 0; overflow: hidden">
-            </iframe>
-          </div>
-          <a class="social-page-link" id="facebook-page-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer">Visit Facebook page</a>
-        </article>
-        <article class="social-post">
           <h3 class="social-post-title" id="instagram-post-title">Instagram</h3>
           <div class="social-feed-frame social-feed-frame--instagram">
-            <div id="instagram-embed-container">
-              <blockquote id="instagram-embed" class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dg13Ur_DSjY/" data-instgrm-version="14">
-                <a class="instagram-fallback" id="instagram-fallback" href="https://www.instagram.com/p/Dg13Ur_DSjY/" target="_blank" rel="noopener noreferrer">عرض المنشور / View post on Instagram</a>
-              </blockquote>
-            </div>
+            <div class="instagram-post-list" id="instagram-posts"></div>
           </div>
           <a class="social-page-link" id="instagram-page-link" href="https://www.instagram.com/aestheticdaralamal" target="_blank" rel="noopener noreferrer">Visit Instagram page</a>
         </article>
@@ -124,21 +103,10 @@
 
   <script async src="https://www.instagram.com/embed.js"></script>
   <script>
-    const socialRotationInterval = 3 * 60 * 60 * 1000;
     const publicInstagramPostUrls = [
-      "https://www.instagram.com/p/Dg13Ur_DSjY/",
-      "https://www.instagram.com/p/DgfJIZXu3AD/",
-      "https://www.instagram.com/p/DgCHk1JuPs_/",
-      "https://www.instagram.com/p/Dfyw0h9O3tx/",
-      "https://www.instagram.com/p/DfoxjwROhIM/",
-      "https://www.instagram.com/p/DfWnxovOzPm/"
+      "https://www.instagram.com/aestheticdaralamal/p/DhDvao6NIg1/",
+      "https://www.instagram.com/aestheticdaralamal/p/Dg13Ur_DSjY/"
     ];
-    const facebookPagePluginBaseUrl = "https://www.facebook.com/plugins/page.php?href="
-      + encodeURIComponent("https://www.facebook.com/DarAlAmalAestheticCenter");
-    let activeSocialRotationSlot = -1;
-    let activeFacebookFeedSlot = -1;
-    let activeFacebookFeedWidth = 0;
-    let facebookResizeTimer;
 
     const siteName = {
       ar: "مركز دار الأمل للتجميل",
@@ -151,66 +119,27 @@
       }
     }
 
-    function refreshFacebookFeed(rotationSlot) {
-      const feed = document.getElementById("facebook-feed");
-      const feedContainer = document.querySelector(".social-feed-frame--facebook");
-      const width = Math.max(180, Math.min(500, Math.floor(feedContainer.clientWidth)));
-      if (rotationSlot === activeFacebookFeedSlot && width === activeFacebookFeedWidth) {
-        return;
-      }
+    function renderInstagramPosts() {
+      const container = document.getElementById("instagram-posts");
+      container.replaceChildren();
 
-      activeFacebookFeedSlot = rotationSlot;
-      activeFacebookFeedWidth = width;
-      feed.src = facebookPagePluginBaseUrl
-        + "&tabs=timeline&width=" + width + "&height=700&small_header=true"
-        + "&adapt_container_width=true&hide_cover=true&show_facepile=false"
-        + "&rotation=" + rotationSlot;
-    }
+      publicInstagramPostUrls.forEach((instagramUrl, index) => {
+        const embed = document.createElement("blockquote");
+        embed.className = "instagram-media";
+        embed.setAttribute("data-instgrm-version", "14");
+        embed.setAttribute("data-instgrm-permalink", instagramUrl);
 
-    function updateSocialPosts(timestamp) {
-      const currentTime = typeof timestamp === "number" ? timestamp : Date.now();
-      const rotationSlot = Math.floor(currentTime / socialRotationInterval);
-      if (rotationSlot !== activeSocialRotationSlot) {
-        activeSocialRotationSlot = rotationSlot;
-        const postIndex = rotationSlot % publicInstagramPostUrls.length;
-        const instagramUrl = publicInstagramPostUrls[postIndex];
-        const instagramEmbed = document.createElement("blockquote");
-        instagramEmbed.id = "instagram-embed";
-        instagramEmbed.className = "instagram-media";
-        instagramEmbed.setAttribute("data-instgrm-version", "14");
-        instagramEmbed.setAttribute("data-instgrm-permalink", instagramUrl);
-        const instagramFallback = document.createElement("a");
-        instagramFallback.className = "instagram-fallback";
-        instagramFallback.id = "instagram-fallback";
-        instagramFallback.href = instagramUrl;
-        instagramFallback.target = "_blank";
-        instagramFallback.rel = "noopener noreferrer";
-        instagramFallback.textContent = "عرض المنشور / View post on Instagram";
-        instagramEmbed.replaceChildren(instagramFallback);
-        document.getElementById("instagram-embed-container").replaceChildren(instagramEmbed);
-        processInstagramEmbed();
-      }
-
-      refreshFacebookFeed(rotationSlot);
-    }
-
-    function scheduleSocialPostRotation() {
-      const nextRotationDelay = socialRotationInterval - (Date.now() % socialRotationInterval);
-      window.setTimeout(function () {
-        updateSocialPosts();
-        window.setInterval(updateSocialPosts, socialRotationInterval);
-      }, nextRotationDelay);
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) {
-          updateSocialPosts();
-        }
+        const fallback = document.createElement("a");
+        fallback.className = "instagram-fallback";
+        fallback.href = instagramUrl;
+        fallback.target = "_blank";
+        fallback.rel = "noopener noreferrer";
+        fallback.textContent = "عرض المنشور / View post on Instagram";
+        embed.appendChild(fallback);
+        container.appendChild(embed);
       });
-      window.addEventListener("resize", function () {
-        window.clearTimeout(facebookResizeTimer);
-        facebookResizeTimer = window.setTimeout(function () {
-          refreshFacebookFeed(activeSocialRotationSlot);
-        }, 200);
-      });
+
+      processInstagramEmbed();
     }
 
     function setLang(lang) {
@@ -227,14 +156,14 @@
       document.getElementById("main-nav").setAttribute("aria-label", isArabic ? "التنقل الرئيسي" : "Main navigation");
       document.getElementById("language-controls").setAttribute("aria-label", isArabic ? "اللغة" : "Language");
       document.getElementById("home-links").setAttribute("aria-label", isArabic ? "تصفّح" : "Explore");
-      document.getElementById("social-eyebrow").textContent = isArabic ? "وسائل التواصل" : "Social media";
-      document.getElementById("social-title").textContent = isArabic ? "عروض ومنشورات المركز" : "Posts from our center";
-      document.getElementById("facebook-post-title").textContent = "Facebook";
+      document.getElementById("social-eyebrow").textContent = "Instagram";
+      document.getElementById("social-title").textContent = isArabic
+        ? "آخر منشورين على Instagram"
+        : "Latest two Instagram posts";
       document.getElementById("instagram-post-title").textContent = "Instagram";
-      document.getElementById("facebook-feed").title = isArabic
-        ? "أحدث المنشورات العامة لمركز دار الأمل للتجميل على Facebook"
-        : "Latest public posts from Dar Al Amal Aesthetic Center on Facebook";
-      document.getElementById("facebook-page-link").textContent = isArabic ? "زيارة صفحة Facebook" : "Visit Facebook page";
+      document.getElementById("instagram-posts").setAttribute("aria-label", isArabic
+        ? "أحدث منشورين عامين على Instagram"
+        : "Latest two public Instagram posts");
       document.getElementById("instagram-page-link").textContent = isArabic ? "زيارة صفحة Instagram" : "Visit Instagram page";
       document.getElementById("nav-products").textContent = isArabic ? "المنتجات" : "Products";
       document.getElementById("nav-services").textContent = isArabic ? "الخدمات" : "Services";
@@ -272,8 +201,7 @@
     }
 
     setLang(localStorage.getItem("lang") || "ar");
-    updateSocialPosts();
-    scheduleSocialPostRotation();
+    renderInstagramPosts();
   </script>
 </body>
 </html>
