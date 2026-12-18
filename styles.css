@@ -350,7 +350,9 @@ button:focus-visible {
 
 .social-posts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 600px;
+  margin-inline: auto;
   gap: 20px;
 }
 
@@ -380,19 +382,13 @@ button:focus-visible {
   background: #fff;
 }
 
-.social-feed-frame--facebook {
-  height: 700px;
-}
-
-.social-feed-frame--facebook iframe {
-  width: 100%;
-  height: 100%;
-  display: block;
-  border: 0;
-}
-
 .social-feed-frame--instagram {
   min-height: 390px;
+}
+
+.instagram-post-list {
+  display: grid;
+  gap: 12px;
 }
 
 .instagram-media {
