@@ -73,15 +73,16 @@
       <div class="social-posts">
         <article class="social-post">
           <h3 class="social-post-title" id="facebook-post-title">Facebook</h3>
+          <p class="social-post-date social-post-list-title" id="facebook-post-list-title">Recent public posts</p>
           <div class="social-post-list" id="facebook-post-list" aria-label="Latest two public Facebook posts">
-            <article class="social-post-item">
+            <a class="social-post-item social-post-item--link" id="facebook-post-one-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer" aria-label="Open recent post on Facebook">
               <p class="social-post-date" id="facebook-post-one-label">Latest public post</p>
               <p class="social-post-copy">🎄✨ This Christmas, something special is waiting for you! 🎁 لأنك بتستاهلي كل الحلو، حضّرنا لكِ مفاجأة مميزة من Dar Al Amal Aesthetic Center! ❤️ شاركي بالـ Giveaway ويمكن تكوني واحدة من 3 رابحات، مع 3 جوائز مميزة بانتظاركن!</p>
-            </article>
-            <article class="social-post-item">
+            </a>
+            <a class="social-post-item social-post-item--link" id="facebook-post-two-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer" aria-label="Open recent post on Facebook">
               <p class="social-post-date" id="facebook-post-two-label">Previous public post</p>
               <p class="social-post-copy">Benefits from our special offers this Xmas !!🎄🎁 Don't miss out!!</p>
-            </article>
+            </a>
           </div>
           <a class="social-page-link" id="facebook-page-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer">Visit Facebook page</a>
         </article>
@@ -153,12 +154,15 @@
       document.getElementById("social-update-note").textContent = isArabic
         ? "آخر المنشورات العامة كما ظهرت في 18 كانون الأول 2026"
         : "Latest public posts checked December 18, 2026";
+      document.getElementById("facebook-post-list-title").textContent = isArabic ? "أحدث المنشورات العامة" : "Recent public posts";
       document.getElementById("facebook-post-list").setAttribute("aria-label", isArabic ? "أحدث منشورين عامين على Facebook" : "Latest two public Facebook posts");
       document.getElementById("instagram-post-list").setAttribute("aria-label", isArabic ? "أحدث منشورين عامين على Instagram" : "Latest two public Instagram posts");
       document.getElementById("facebook-post-title").textContent = "Facebook";
       document.getElementById("instagram-post-title").textContent = "Instagram";
       document.getElementById("facebook-post-one-label").textContent = isArabic ? "أحدث منشور عام" : "Latest public post";
       document.getElementById("facebook-post-two-label").textContent = isArabic ? "المنشور العام السابق" : "Previous public post";
+      document.getElementById("facebook-post-one-link").setAttribute("aria-label", isArabic ? "افتح المنشور الأحدث على Facebook" : "Open the latest post on Facebook");
+      document.getElementById("facebook-post-two-link").setAttribute("aria-label", isArabic ? "افتح المنشور السابق على Facebook" : "Open the previous post on Facebook");
       document.getElementById("instagram-post-one-label").textContent = isArabic ? "أحدث منشور عام" : "Latest public post";
       document.getElementById("instagram-post-two-label").textContent = isArabic ? "المنشور العام السابق" : "Previous public post";
       document.getElementById("facebook-page-link").textContent = isArabic ? "زيارة صفحة Facebook" : "Visit Facebook page";

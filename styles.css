@@ -401,6 +401,29 @@ button:focus-visible {
   font-weight: 800;
 }
 
+.social-post-list-title {
+  margin-bottom: 10px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.social-post-item--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.social-post-item--link:hover {
+  border-color: var(--color-accent-dark);
+  box-shadow: var(--shadow-soft);
+}
+
+.social-post-item--link:focus-visible {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 3px;
+}
+
 .social-post-copy {
   margin: 0;
   font-size: 14px;
