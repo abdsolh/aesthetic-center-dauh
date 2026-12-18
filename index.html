@@ -78,10 +78,12 @@
             <a class="social-post-item social-post-item--link" id="facebook-post-one-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer" aria-label="Open recent post on Facebook">
               <p class="social-post-date" id="facebook-post-one-label">Latest public post</p>
               <p class="social-post-copy">🎄✨ This Christmas, something special is waiting for you! 🎁 لأنك بتستاهلي كل الحلو، حضّرنا لكِ مفاجأة مميزة من Dar Al Amal Aesthetic Center! ❤️ شاركي بالـ Giveaway ويمكن تكوني واحدة من 3 رابحات، مع 3 جوائز مميزة بانتظاركن!</p>
+              <span class="social-post-link-label" id="facebook-post-one-cta">Open on Facebook ↗</span>
             </a>
             <a class="social-post-item social-post-item--link" id="facebook-post-two-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer" aria-label="Open recent post on Facebook">
               <p class="social-post-date" id="facebook-post-two-label">Previous public post</p>
               <p class="social-post-copy">Benefits from our special offers this Xmas !!🎄🎁 Don't miss out!!</p>
+              <span class="social-post-link-label" id="facebook-post-two-cta">Open on Facebook ↗</span>
             </a>
           </div>
           <a class="social-page-link" id="facebook-page-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer">Visit Facebook page</a>
@@ -163,6 +165,8 @@
       document.getElementById("facebook-post-two-label").textContent = isArabic ? "المنشور العام السابق" : "Previous public post";
       document.getElementById("facebook-post-one-link").setAttribute("aria-label", isArabic ? "افتح المنشور الأحدث على Facebook" : "Open the latest post on Facebook");
       document.getElementById("facebook-post-two-link").setAttribute("aria-label", isArabic ? "افتح المنشور السابق على Facebook" : "Open the previous post on Facebook");
+      document.getElementById("facebook-post-one-cta").textContent = isArabic ? "عرض على Facebook ↗" : "Open on Facebook ↗";
+      document.getElementById("facebook-post-two-cta").textContent = isArabic ? "عرض على Facebook ↗" : "Open on Facebook ↗";
       document.getElementById("instagram-post-one-label").textContent = isArabic ? "أحدث منشور عام" : "Latest public post";
       document.getElementById("instagram-post-two-label").textContent = isArabic ? "المنشور العام السابق" : "Previous public post";
       document.getElementById("facebook-page-link").textContent = isArabic ? "زيارة صفحة Facebook" : "Visit Facebook page";

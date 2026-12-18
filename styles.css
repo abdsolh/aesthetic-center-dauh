@@ -430,6 +430,15 @@ button:focus-visible {
   line-height: 1.7;
 }
 
+.social-post-link-label {
+  display: block;
+  margin-top: 10px;
+  color: var(--color-accent-dark);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: start;
+}
+
 .social-post-item--instagram {
   padding: 10px;
 }
