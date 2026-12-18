@@ -2,6 +2,10 @@
   "name": "aesthetic-center-dauh",
   "private": true,
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
   }
 }
