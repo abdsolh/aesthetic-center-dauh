@@ -78,20 +78,20 @@
       { ar: "فيلر", en: "Filler", price: 120, from: true, img: "images/services/filler.jpg" },
       { ar: "بوتوكس", en: "Botox", price: 100, from: true, img: "images/services/botox.jpg" },
       { ar: "سكين بوستر", en: "Skin Booster", price: 100, from: true, img: "images/skinbooster.jpg" },
-      { ar: "مايكروبليدنج", en: "Microblading", price: 150, from: true, img: "images/p2.jpg" },
+      { ar: "مايكروبليدنج", en: "Microblading", price: 150, from: true, img: "images/services/microblading.jpg" },
       { ar: "وشم الجسم", en: "Body Tattoo", price: 50, from: true, img: "images/tattoo.jpg" },
       { ar: "إزالة الوشم", en: "Tattoo Removal", price: 20, from: true, img: "images/tattooremoval.jpg" },
       { ar: "بيرسينغ", en: "Piercing", price: 30, from: true, img: "images/piercing.jpg" },
       { ar: "سولاريوم (10 دقائق)", en: "Solarium (10 minutes)", price: 10, img: "images/solarium.jpg" },
       { ar: "ميزوثيرابي للجسم", en: "Meso Body", price: 50, img: "images/mesotherapy.jpg" },
-      { ar: "ليزر فراكشنال CO₂", en: "CO2 Fractional", price: 50, from: true, img: "images/scar.jpg" },
+      { ar: "ليزر فراكشنال CO₂", en: "CO2 Fractional", price: 50, from: true, img: "images/services/co2-fractional.jpg" },
       { ar: "تبييض", en: "Bleaching", price: 25, from: true, img: "images/skincare.jpg" },
-      { ar: "V2LR", en: "V2LR", price: 100, img: "images/slim.jpg" },
-      { ar: "LPG", en: "LPG", price: 15, img: "images/slim.jpg" },
-      { ar: "Transion", en: "Transion", price: 15, img: "images/BMI.jpg" },
-      { ar: "كافيتيشن", en: "Cavitation", price: 15, img: "images/slim.jpg" },
-      { ar: "Iso G", en: "Iso G", price: 15, img: "images/BMI.jpg" },
-      { ar: "Micro G", en: "Micro G", price: 20, img: "images/BMI.jpg" },
+      { ar: "V2LR", en: "V2LR", price: 100, img: "images/services/v2lr.jpg", contain: true },
+      { ar: "LPG", en: "LPG", price: 15, img: "images/services/lpg.jpg" },
+      { ar: "Transion", en: "Transion", price: 15, img: "images/services/electro.jpg" },
+      { ar: "كافيتيشن", en: "Cavitation", price: 15, img: "images/services/cavitation.jpg" },
+      { ar: "Iso G", en: "Iso G", price: 15, img: "images/services/iso-g.jpg" },
+      { ar: "Micro G", en: "Micro G", price: 20, img: "images/services/micro-g.jpg" },
       { ar: "BMI", en: "BMI", price: 5, img: "images/BMI.jpg" },
       { ar: "سبا", en: "SPA", price: 30, from: true, img: "images/services/spa-session.jpg" },
       { ar: "إزالة الشامات", en: "Mole Removal", price: 25, from: true, img: "images/mole.jpg" }
@@ -112,7 +112,7 @@
         card.className = "catalog-card";
         card.innerHTML = `
           <div class="card-media">
-            <img src="${service.img}" alt="${name}" loading="lazy" decoding="async">
+            <img class="${service.contain ? "contain" : ""}" src="${service.img}" alt="${name}" loading="lazy" decoding="async">
           </div>
           <div class="card-content">
             <h2>${name}</h2>
