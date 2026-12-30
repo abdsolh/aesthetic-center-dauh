@@ -34,6 +34,7 @@
       <h1 class="page-title" id="page-title">المنتجات</h1>
     </section>
     <div class="filters" id="filters" role="group" aria-label="فئات المنتجات"></div>
+    <p id="products-status" role="status" aria-live="polite"></p>
     <section class="catalog-grid" id="products" aria-label="المنتجات"></section>
     <div class="page-back">
       <a class="back-link" href="services.html" id="back-link">استكشف الخدمات</a>
@@ -69,51 +70,94 @@
       en: "Dar Al Amal Aesthetic Center"
     };
 
-    const productCategories = [
-      { cat: "all", ar: "كل المنتجات", en: "All products" },
-      { cat: "cream", ar: "كريمات", en: "Creams" },
-      { cat: "serum", ar: "سيروم", en: "Serums" },
-      { cat: "cleanser", ar: "غسول", en: "Cleansers" },
-      { cat: "mask", ar: "ماسكات", en: "Masks" },
-      { cat: "sunscreen", ar: "حماية من الشمس", en: "Sunscreens" }
-    ];
+    let products = [];
+    let productsState = "loading";
 
-    const products = [
-      { cat: "cream", ar: "كريم ترطيب", en: "Moisturizing Cream", dar: "ترطيب عميق للبشرة", den: "Deep hydration", price: "25$", img: "images/products/moisturizer.jpg" },
-      { cat: "cream", ar: "كريم تفتيح", en: "Brightening Cream", dar: "تفتيح البشرة", den: "Skin brightening", price: "28$", img: "images/products/brightening-cream.jpg" },
-      { cat: "serum", ar: "سيروم فيتامين C", en: "Vitamin C Serum", dar: "إشراقة ونضارة", den: "Glow boost", price: "35$", img: "images/products/vitamin-c-serum.jpg" },
-      { cat: "cleanser", ar: "غسول وجه", en: "Facial Cleanser", dar: "تنظيف لطيف", den: "Gentle cleansing", price: "18$", img: "images/products/facial-cleanser.jpg" },
-      { cat: "mask", ar: "ماسك طين", en: "Clay Mask", dar: "تنظيف عميق", den: "Deep cleansing", price: "26$", img: "images/products/clay-mask.svg" },
-      { cat: "sunscreen", ar: "واقي شمس SPF50", en: "Sunscreen SPF50", dar: "حماية كاملة من الشمس", den: "Full sun protection", price: "22$", img: "images/products/sunscreen.jpg", imgClass: "contain" }
-    ];
+    async function loadProducts() {
+      try {
+        const response = await fetch("products.json");
+        if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
+        const data = await response.json();
+        if (!Array.isArray(data) || !data.every((product) =>
+          typeof product.name === "string" && product.name.trim() &&
+          typeof product.category === "string" && product.category.trim() &&
+          typeof product.price === "number" && Number.isFinite(product.price) && product.price >= 0
+        )) throw new Error("Invalid product catalog");
+        products = data;
+        productsState = "loaded";
+      } catch (error) {
+        console.error("Could not load products:", error);
+        productsState = "error";
+      }
+      renderFilters();
+      renderProducts();
+    }
 
     function renderProducts() {
       const container = document.getElementById("products");
       const filtered = currentCategory === "all"
         ? products
-        : products.filter((product) => product.cat === currentCategory);
+        : products.filter((product) => product.category === currentCategory);
       container.replaceChildren();
+      document.getElementById("products-status").textContent = productsState === "loading"
+        ? (currentLang === "ar" ? "جارٍ تحميل المنتجات..." : "Loading products...")
+        : productsState === "error"
+          ? (currentLang === "ar" ? "تعذر تحميل المنتجات. يرجى إعادة المحاولة." : "Unable to load products. Please try again.")
+          : "";
 
       filtered.forEach((product) => {
-        const name = currentLang === "ar" ? product.ar : product.en;
-        const description = currentLang === "ar" ? product.dar : product.den;
         const message = currentLang === "ar"
-          ? `مرحبا، أود الاستفسار عن المنتج: ${product.ar}`
-          : `Hello, I would like to ask about the product: ${product.en}`;
+          ? `مرحبا، أود الاستفسار عن المنتج: ${product.name}`
+          : `Hello, I would like to ask about the product: ${product.name}`;
         const card = document.createElement("article");
         card.className = "catalog-card";
-        card.innerHTML = `
-          <div class="card-media">
-            <img class="${product.imgClass || ""}" src="${product.img}" alt="${name}" loading="lazy" decoding="async">
-          </div>
-          <div class="card-content">
-            <h2>${name}</h2>
-            <p class="card-description">${description}</p>
-            <p class="card-price">${product.price}</p>
-            <a class="whatsapp-link" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">
-              ${currentLang === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp"}
-            </a>
-          </div>`;
+        if (product.photoId) {
+          const media = document.createElement("div");
+          media.className = "card-media";
+          const image = document.createElement("img");
+          image.src = `images/products/obf-${product.photoId}.jpg`;
+          image.alt = product.name;
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.className = "contain";
+          media.appendChild(image);
+          card.appendChild(media);
+        }
+        const content = document.createElement("div");
+        content.className = "card-content";
+        const title = document.createElement("h2");
+        title.textContent = product.name;
+        const price = document.createElement("p");
+        price.className = "card-price";
+        price.textContent = `$${product.price}`;
+        const link = document.createElement("a");
+        link.className = "whatsapp-link";
+        link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = currentLang === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp";
+        if (product.photoId) {
+          const credit = document.createElement("p");
+          credit.className = "image-credit";
+          credit.appendChild(document.createTextNode(currentLang === "ar" ? "الصورة: " : "Photo: "));
+          const source = document.createElement("a");
+          source.href = `https://world.openbeautyfacts.org/product/${product.photoId}`;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          source.textContent = `${product.photoAuthor} / Open Beauty Facts`;
+          const license = document.createElement("a");
+          license.href = "https://creativecommons.org/licenses/by-sa/3.0/";
+          license.target = "_blank";
+          license.rel = "noopener noreferrer";
+          license.textContent = "CC BY-SA 3.0";
+          credit.append(source, document.createTextNode(" · "), license);
+          if (product.photoRotated) {
+            credit.appendChild(document.createTextNode(currentLang === "ar" ? " · تم تدوير الصورة" : " · rotated"));
+          }
+          content.appendChild(credit);
+        }
+        content.append(title, price, link);
+        card.appendChild(content);
         container.appendChild(card);
       });
     }
@@ -121,6 +165,14 @@
     function renderFilters() {
       const container = document.getElementById("filters");
       container.replaceChildren();
+      const productCategories = [
+        { cat: "all", ar: "كل المنتجات", en: "All products" },
+        ...[...new Set(products.map((product) => product.category))].map((category) => ({
+          cat: category,
+          ar: category === "Others" ? "أخرى" : category === "Perfumes" ? "عطور" : category,
+          en: category
+        }))
+      ];
       productCategories.forEach((category) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -177,6 +229,7 @@
     }
 
     setLang(currentLang);
+    loadProducts();
   </script>
 </body>
 </html>

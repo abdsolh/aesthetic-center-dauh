@@ -538,6 +538,17 @@ button:focus-visible {
   font-size: 14px;
 }
 
+.image-credit {
+  margin: 0 0 10px;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.image-credit a {
+  color: inherit;
+}
+
 .card-price {
   margin: 15px 0 18px;
   color: var(--color-accent-dark);
