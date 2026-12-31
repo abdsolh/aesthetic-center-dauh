@@ -126,8 +126,8 @@
 
       filtered.forEach((product) => {
         const message = currentLang === "ar"
-          ? `مرحبا، أود الاستفسار عن المنتج: ${product.name}`
-          : `Hello, I would like to ask about the product: ${product.name}`;
+          ? `مرحبا، أود شراء المنتج: ${product.name}`
+          : `Hello, I would like to buy: ${product.name}`;
         const card = document.createElement("article");
         card.className = "catalog-card";
         const content = document.createElement("div");
@@ -142,7 +142,7 @@
         link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = currentLang === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp";
+        link.textContent = currentLang === "ar" ? "اشتري الآن" : "Buy now";
         content.append(title, price, link);
         card.appendChild(content);
         container.appendChild(card);

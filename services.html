@@ -106,8 +106,8 @@
           ? `${service.from ? "ابتداءً من " : ""}${service.price}$`
           : `${service.from ? "From " : ""}$${service.price}`;
         const message = currentLang === "ar"
-          ? `مرحبا، أود الاستفسار عن الخدمة: ${service.ar}`
-          : `Hello, I would like to ask about the service: ${service.en}`;
+          ? `مرحبا، أود حجز موعد لخدمة: ${service.ar}`
+          : `Hello, I would like to schedule an appointment for: ${service.en}`;
         const card = document.createElement("article");
         card.className = "catalog-card";
         card.innerHTML = `
@@ -118,7 +118,7 @@
             <h2>${name}</h2>
             <p class="card-price">${price}</p>
             <a class="whatsapp-link" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">
-              ${currentLang === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp"}
+              ${currentLang === "ar" ? "احجز موعدًا" : "Schedule appointment"}
             </a>
           </div>`;
         container.appendChild(card);
