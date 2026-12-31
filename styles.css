@@ -381,14 +381,47 @@ button:focus-visible {
 }
 
 .social-feed-frame--facebook {
-  height: 700px;
+  min-height: 390px;
 }
 
-.social-feed-frame--facebook iframe {
-  width: 100%;
-  height: 100%;
+.facebook-post-list {
+  display: grid;
+  gap: 12px;
+  padding: 10px;
+}
+
+.facebook-post-card {
+  overflow: hidden;
   display: block;
-  border: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.facebook-post-card img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.facebook-post-copy {
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px 14px;
+  color: var(--color-accent-dark);
+  text-align: start;
+}
+
+.facebook-post-copy strong {
+  font-size: 15px;
+}
+
+.facebook-post-copy span {
+  color: var(--color-muted);
+  font-size: 12px;
 }
 
 .social-feed-frame--instagram {
