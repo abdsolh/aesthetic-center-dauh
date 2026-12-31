@@ -510,6 +510,14 @@ button:focus-visible {
   gap: 24px;
 }
 
+.catalog-grid--products .catalog-card {
+  border-color: #e8a1b8;
+}
+
+.catalog-grid--services .catalog-card {
+  border-color: #c89f42;
+}
+
 .catalog-card {
   min-width: 0;
   display: flex;
