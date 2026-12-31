@@ -61,49 +61,68 @@
     </div>
   </footer>
 
+  <script src="product-data.js"></script>
   <script>
     const whatsappNumber = "96170900088";
+    const sheetUrl = "https://docs.google.com/spreadsheets/d/1t6-izqR8CwP6Qsa-mp7fzhiBXeobvcc2/export?format=csv";
     let currentLang = localStorage.getItem("lang") || "ar";
     let currentCategory = "all";
     const siteName = {
       ar: "مركز دار الأمل للتجميل",
       en: "Dar Al Amal Aesthetic Center"
     };
+    const productCategories = [
+      { cat: "all", ar: "كل المنتجات", en: "All products" },
+      { cat: "face", ar: "العناية بالوجه", en: "Face care" },
+      { cat: "body", ar: "العناية بالجسم", en: "Body care" },
+      { cat: "hair", ar: "العناية بالشعر", en: "Hair care" },
+      { cat: "sun", ar: "الحماية من الشمس", en: "Sun protection" },
+      { cat: "makeup", ar: "المكياج", en: "Makeup" },
+      { cat: "perfume", ar: "العطور", en: "Perfumes" },
+      { cat: "supplements", ar: "المكملات الغذائية", en: "Supplements" },
+      { cat: "other", ar: "أخرى", en: "Other" }
+    ];
 
     let products = [];
     let productsState = "loading";
 
     async function loadProducts() {
       try {
-        const response = await fetch("products.json");
-        if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
-        const data = await response.json();
-        if (!Array.isArray(data) || !data.every((product) =>
-          typeof product.name === "string" && product.name.trim() &&
-          typeof product.category === "string" && product.category.trim() &&
-          typeof product.price === "number" && Number.isFinite(product.price) && product.price >= 0
-        )) throw new Error("Invalid product catalog");
-        products = data;
+        const [sheetResponse, catalogResponse] = await Promise.all([
+          fetch(sheetUrl, { cache: "no-store" }),
+          fetch("products.json")
+        ]);
+        if (!sheetResponse.ok) throw new Error(`Sheet request failed: ${sheetResponse.status}`);
+        if (!catalogResponse.ok) throw new Error(`Catalog request failed: ${catalogResponse.status}`);
+        const [csv, catalog] = await Promise.all([sheetResponse.text(), catalogResponse.json()]);
+        if (!Array.isArray(catalog)) throw new Error("Invalid product classification catalog");
+        products = productsFromSheet(csv, catalog);
+        if (currentCategory !== "all" && !products.some((product) => product.use === currentCategory)) {
+          currentCategory = "all";
+        }
         productsState = "loaded";
       } catch (error) {
         console.error("Could not load products:", error);
-        productsState = "error";
+        productsState = products.length ? "stale" : "error";
       }
       renderFilters();
       renderProducts();
+      setTimeout(loadProducts, 60000);
     }
 
     function renderProducts() {
       const container = document.getElementById("products");
       const filtered = currentCategory === "all"
         ? products
-        : products.filter((product) => product.category === currentCategory);
+        : products.filter((product) => product.use === currentCategory);
       container.replaceChildren();
       document.getElementById("products-status").textContent = productsState === "loading"
         ? (currentLang === "ar" ? "جارٍ تحميل المنتجات..." : "Loading products...")
         : productsState === "error"
-          ? (currentLang === "ar" ? "تعذر تحميل المنتجات. يرجى إعادة المحاولة." : "Unable to load products. Please try again.")
-          : "";
+          ? (currentLang === "ar" ? "تعذر تحميل المنتجات والأسعار من الجدول. يرجى إعادة المحاولة." : "Unable to load products and prices from the sheet. Please try again.")
+          : productsState === "stale"
+            ? (currentLang === "ar" ? "تعذر تحديث الأسعار؛ قد تكون الأسعار المعروضة غير محدثة." : "Unable to refresh prices; displayed prices may be outdated.")
+            : "";
 
       filtered.forEach((product) => {
         const message = currentLang === "ar"
@@ -111,18 +130,6 @@
           : `Hello, I would like to ask about the product: ${product.name}`;
         const card = document.createElement("article");
         card.className = "catalog-card";
-        if (product.photoId) {
-          const media = document.createElement("div");
-          media.className = "card-media";
-          const image = document.createElement("img");
-          image.src = `images/products/obf-${product.photoId}.jpg`;
-          image.alt = product.name;
-          image.loading = "lazy";
-          image.decoding = "async";
-          image.className = "contain";
-          media.appendChild(image);
-          card.appendChild(media);
-        }
         const content = document.createElement("div");
         content.className = "card-content";
         const title = document.createElement("h2");
@@ -136,26 +143,6 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = currentLang === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp";
-        if (product.photoId) {
-          const credit = document.createElement("p");
-          credit.className = "image-credit";
-          credit.appendChild(document.createTextNode(currentLang === "ar" ? "الصورة: " : "Photo: "));
-          const source = document.createElement("a");
-          source.href = `https://world.openbeautyfacts.org/product/${product.photoId}`;
-          source.target = "_blank";
-          source.rel = "noopener noreferrer";
-          source.textContent = `${product.photoAuthor} / Open Beauty Facts`;
-          const license = document.createElement("a");
-          license.href = "https://creativecommons.org/licenses/by-sa/3.0/";
-          license.target = "_blank";
-          license.rel = "noopener noreferrer";
-          license.textContent = "CC BY-SA 3.0";
-          credit.append(source, document.createTextNode(" · "), license);
-          if (product.photoRotated) {
-            credit.appendChild(document.createTextNode(currentLang === "ar" ? " · تم تدوير الصورة" : " · rotated"));
-          }
-          content.appendChild(credit);
-        }
         content.append(title, price, link);
         card.appendChild(content);
         container.appendChild(card);
@@ -165,15 +152,9 @@
     function renderFilters() {
       const container = document.getElementById("filters");
       container.replaceChildren();
-      const productCategories = [
-        { cat: "all", ar: "كل المنتجات", en: "All products" },
-        ...[...new Set(products.map((product) => product.category))].map((category) => ({
-          cat: category,
-          ar: category === "Others" ? "أخرى" : category === "Perfumes" ? "عطور" : category,
-          en: category
-        }))
-      ];
-      productCategories.forEach((category) => {
+      productCategories.filter((category) =>
+        category.cat === "all" || products.some((product) => product.use === category.cat)
+      ).forEach((category) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "filter-button";

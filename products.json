@@ -3,851 +3,1008 @@
         "category":  "Avene",
         "name":  "Avene eau thermal spray 150ml",
         "price":  14,
-        "photoId": "3282770259490",
-        "photoAuthor": "dmnats"
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene protection fluid teinted spf50",
-        "price":  23
+        "price":  23,
+        "use":  "sun"
     },
     {
         "category":  "Avene",
         "name":  "Avene protection ultra fluid eclat",
-        "price":  33
+        "price":  33,
+        "use":  "sun"
     },
     {
         "category":  "Avene",
         "name":  "Avene protection sans parfume spf50",
-        "price":  21
+        "price":  21,
+        "use":  "sun"
     },
     {
         "category":  "Avene",
         "name":  "Avene protection cleanance solaire spf50",
-        "price":  24
+        "price":  24,
+        "use":  "sun"
     },
     {
         "category":  "Avene",
         "name":  "Avene Clenance Hydra Cream 40  ml",
-        "price":  26
+        "price":  26,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene Cleanance Gel Nettoyant 400 Ml",
-        "price":  24
+        "price":  24,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene Poudre Mosaique Solaire  10 GR",
-        "price":  26
+        "price":  26,
+        "use":  "makeup"
     },
     {
         "category":  "Avene",
         "name":  "Avene Couvrance Poudre Mosaique ECI",
-        "price":  26
+        "price":  26,
+        "use":  "makeup"
     },
     {
         "category":  "Avene",
         "name":  "Avene cream tinted",
-        "price":  21
+        "price":  21,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene Comedomed / peeling",
-        "price":  28
+        "price":  28,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene hyaluron activ b3 aqua gel",
-        "price":  47
+        "price":  47,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Aderma protect spray",
-        "price":  30
+        "price":  30,
+        "use":  "sun"
     },
     {
         "category":  "Avene",
         "name":  "Avene Eau Thermal A- Oxitive Yeux Soins",
-        "price":  30
+        "price":  30,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene a oxitive serum",
-        "price":  38
+        "price":  38,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene spray eau thermal 300ml",
-        "price":  15
+        "price":  15,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene cleanance aqua gel matifiant",
         "price":  33,
-        "photoId": "3282770146394",
-        "photoAuthor": "Open Food Facts contributors"
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene hyaluron activ b3 cream multi",
-        "price":  45
+        "price":  45,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene hyaluron active b3 serum concentre",
-        "price":  47
+        "price":  47,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene eau thermal vitamin activ CG",
-        "price":  42
+        "price":  42,
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene hyaluron active b3 eye contour",
         "price":  34,
-        "photoId": "3282770153217",
-        "photoAuthor": "dmnats"
+        "use":  "face"
     },
     {
         "category":  "Avene",
         "name":  "Avene cleanance serum exfoliant AHA",
-        "price":  34
+        "price":  34,
+        "use":  "face"
     },
     {
         "category":  "Ducray",
         "name":  "Duc melascreen anti spot",
-        "price":  30
+        "price":  30,
+        "use":  "face"
     },
     {
         "category":  "Ducray",
         "name":  "Ducray Anaphase shampoo",
         "price":  21,
-        "photoId": "3282770075533",
-        "photoAuthor": "Open Food Facts contributors"
+        "use":  "hair"
     },
     {
         "category":  "Ducray",
         "name":  "Ducray nutricerat masque 150ml",
-        "price":  20
+        "price":  20,
+        "use":  "hair"
     },
     {
         "category":  "Ducray",
         "name":  "Ducray Melascreen Emulsion SPF 50+ 4",
-        "price":  27
+        "price":  27,
+        "use":  "sun"
     },
     {
         "category":  "Ducray",
         "name":  "Ducray Ict body lotion",
-        "price":  27
+        "price":  27,
+        "use":  "body"
     },
     {
         "category":  "Ducray",
         "name":  "Ducray Ict HD face",
-        "price":  16
+        "price":  16,
+        "use":  "face"
     },
     {
         "category":  "Ducray",
         "name":  "Ducray squanorm shampooing pellicule",
-        "price":  14
+        "price":  14,
+        "use":  "hair"
     },
     {
         "category":  "Ducray",
         "name":  "Ducray neoptide expert",
-        "price":  62
+        "price":  62,
+        "use":  "hair"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Rice Milk Soap",
-        "price":  4
+        "price":  4,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan sunny honey soap",
-        "price":  4
+        "price":  4,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan lemon soap",
-        "price":  4
+        "price":  4,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Oud Soap",
-        "price":  3
+        "price":  3,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Artisanal Soap",
-        "price":  3
+        "price":  3,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Gardenia Soap small",
-        "price":  2
+        "price":  2,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Charcoal Soap",
-        "price":  5
+        "price":  5,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Laurel",
-        "price":  3
+        "price":  3,
+        "use":  "other"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Cocoa Cream",
-        "price":  4
+        "price":  4,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Loafah Soap",
-        "price":  4
+        "price":  4,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan foot cream",
-        "price":  3
+        "price":  3,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan foot scrub",
-        "price":  3
+        "price":  3,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Himalayan Salt",
-        "price":  3
+        "price":  3,
+        "use":  "body"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Facial Mist",
-        "price":  3
+        "price":  3,
+        "use":  "face"
     },
     {
         "category":  "Ravan",
         "name":  "Ravan Bath Bomb",
-        "price":  2
+        "price":  2,
+        "use":  "body"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer triphasic ATP intense",
-        "price":  88
+        "price":  88,
+        "use":  "hair"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer forticea  stimulating",
-        "price":  21
+        "price":  21,
+        "use":  "hair"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer volumea volumizing",
-        "price":  18
+        "price":  18,
+        "use":  "hair"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer triphasic shampooing",
-        "price":  21
+        "price":  21,
+        "use":  "hair"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer triphasic reactional",
-        "price":  65
+        "price":  65,
+        "use":  "hair"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer sublime karite cream",
-        "price":  25
+        "price":  25,
+        "use":  "hair"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer sublime karite masque",
-        "price":  31
+        "price":  31,
+        "use":  "hair"
     },
     {
         "category":  "Furterer",
         "name":  "Rene furterer sublime karite shampoo",
-        "price":  23
+        "price":  23,
+        "use":  "hair"
     },
     {
         "category":  "Klorane",
-        "name":  "Kl Shp D\u0027Amande 200ml",
-        "price":  8
+        "name":  "Kl Shp D'Amande 200ml",
+        "price":  8,
+        "use":  "hair"
     },
     {
         "category":  "Klorane",
         "name":  "Kl Shp Cedrat 200ml",
-        "price":  8
+        "price":  8,
+        "use":  "hair"
     },
     {
         "category":  "Klorane",
         "name":  "Kl Shp  Grenade 200ml",
-        "price":  8
+        "price":  8,
+        "use":  "hair"
     },
     {
         "category":  "Klorane",
         "name":  "Kl Shp Quinine 400ml",
         "price":  16,
-        "photoId": "3282770201147",
-        "photoAuthor": "Open Food Facts contributors",
-        "photoRotated": true
+        "use":  "hair"
     },
     {
         "category":  "Klorane",
-        "name":  "Kl Shp L\u0027 Ortie 400ml",
-        "price":  16
+        "name":  "Kl Shp L' Ortie 400ml",
+        "price":  16,
+        "use":  "hair"
     },
     {
         "category":  "Klorane",
         "name":  "Klorane Polysianes Crème Sublimatrices",
-        "price":  20
+        "price":  20,
+        "use":  "body"
     },
     {
         "category":  "Klorane",
         "name":  "Klorane Polysianes Crème Solaire Protection",
-        "price":  15
+        "price":  15,
+        "use":  "sun"
     },
     {
         "category":  "Klorane",
         "name":  "Klorane huile de mangue",
-        "price":  16
+        "price":  16,
+        "use":  "hair"
     },
     {
         "category":  "Others",
         "name":  "Beesline Whitening Cream 50ml",
-        "price":  9
+        "price":  9,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Averac eye contour",
-        "price":  28
+        "price":  28,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Novadiet vit c",
-        "price":  14
+        "price":  14,
+        "use":  "supplements"
     },
     {
         "category":  "Others",
         "name":  "Averac alovera gel",
-        "price":  20
+        "price":  20,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Instant Bright 5ml cleanser",
-        "price":  12
+        "price":  12,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Dark mojo",
-        "price":  45
+        "price":  45,
+        "use":  "other"
     },
     {
         "category":  "Others",
         "name":  "Exuviance ultra rich restorative",
-        "price":  25
+        "price":  25,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Natural Herbs SPA Coffret",
-        "price":  20
+        "price":  20,
+        "use":  "body"
     },
     {
         "category":  "Others",
         "name":  "Averac vit e +c",
-        "price":  28
+        "price":  28,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Clarya cleansing foam",
-        "price":  30
+        "price":  30,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Averac caviar",
-        "price":  33
+        "price":  33,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Averac facial wash",
-        "price":  12
+        "price":  12,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Averac day cream/night cream",
-        "price":  28
+        "price":  28,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Averac protection",
-        "price":  15
+        "price":  15,
+        "use":  "sun"
     },
     {
         "category":  "Others",
         "name":  "Biajini BA acne day cream",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Biajini Dioll night cream/niapazin",
-        "price":  12
+        "price":  12,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Biajini Redness Cream",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Averac biphasic makeup remover",
-        "price":  12
+        "price":  12,
+        "use":  "face"
     },
     {
         "category":  "Others",
         "name":  "Niapazin",
-        "price":  24
+        "price":  24,
+        "use":  "other"
     },
     {
         "category":  "Others",
         "name":  "Averac colamag original",
-        "price":  50
+        "price":  50,
+        "use":  "supplements"
     },
     {
         "category":  "Others",
         "name":  "Averac capitaire capsule",
-        "price":  21
+        "price":  21,
+        "use":  "hair"
     },
     {
         "category":  "Prime",
         "name":  "Nextgen face wash",
-        "price":  17
+        "price":  17,
+        "use":  "face"
     },
     {
         "category":  "Prime",
         "name":  "Prime lip balm",
-        "price":  4
+        "price":  4,
+        "use":  "face"
     },
     {
         "category":  "Prime",
         "name":  "Nextgen all in one hydration",
-        "price":  17
+        "price":  17,
+        "use":  "face"
     },
     {
         "category":  "Prime",
         "name":  "Prime Post keratin shampoo",
-        "price":  8
+        "price":  8,
+        "use":  "hair"
     },
     {
         "category":  "Prime",
         "name":  "Prime protection invisible",
-        "price":  12
+        "price":  12,
+        "use":  "sun"
     },
     {
         "category":  "Prime",
         "name":  "Prime vit c prorection",
-        "price":  15
+        "price":  15,
+        "use":  "sun"
     },
     {
         "category":  "Prime",
         "name":  "Prime luffa cleansing scrub",
-        "price":  8
+        "price":  8,
+        "use":  "body"
     },
     {
         "category":  "Prime",
         "name":  "Prime body splash",
-        "price":  8
+        "price":  8,
+        "use":  "perfume"
     },
     {
         "category":  "Prime",
         "name":  "Prime body yogurt/fruits yogurt",
-        "price":  8
+        "price":  8,
+        "use":  "body"
     },
     {
         "category":  "Prime",
         "name":  "Prime friuts face wash gel",
-        "price":  6
+        "price":  6,
+        "use":  "face"
     },
     {
         "category":  "Prime",
         "name":  "Prime matex tinted",
-        "price":  12
+        "price":  12,
+        "use":  "other"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita niacinamide cleansing gel 180",
-        "price":  18
+        "price":  18,
+        "use":  "face"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita 5peptide lift serum",
-        "price":  33
+        "price":  33,
+        "use":  "face"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita 5peptide lift eye cream",
-        "price":  33
+        "price":  33,
+        "use":  "face"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita hand cream/foot",
-        "price":  6
+        "price":  6,
+        "use":  "body"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita cleansing foam",
-        "price":  16
+        "price":  16,
+        "use":  "face"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita zno cream",
-        "price":  20
+        "price":  20,
+        "use":  "face"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita toner 190ml",
-        "price":  16
+        "price":  16,
+        "use":  "face"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita biotin tab",
-        "price":  10
+        "price":  10,
+        "use":  "supplements"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita intiamte hygeine",
-        "price":  10
+        "price":  10,
+        "use":  "body"
     },
     {
         "category":  "Affrodita",
         "name":  "Affrodita hyaluron",
-        "price":  28
+        "price":  28,
+        "use":  "face"
     },
     {
         "category":  "Perfumes",
         "name":  "Pink shimmer/classy chic girl",
-        "price":  22
+        "price":  22,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "bad femme/paris solace",
-        "price":  23
+        "price":  23,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Leonie/lava/la vivacite/precious pink",
-        "price":  24
+        "price":  24,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Esabel/lovely/solace/mystre/chant tendrina",
-        "price":  20
+        "price":  20,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Salvo/yea man/No2 men/jorge",
-        "price":  24
+        "price":  24,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Daring blue/victorioso nero/worrier",
-        "price":  20
+        "price":  20,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Zaafaran cotton candy/sahebat jamal",
-        "price":  26
+        "price":  26,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Zaafaran caramel oud/heibah/safeer al ward",
-        "price":  22
+        "price":  22,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Latafa asad",
-        "price":  28
+        "price":  28,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Hambra pride",
-        "price":  25
+        "price":  25,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Hambra jean loww",
-        "price":  30
+        "price":  30,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Vulcan baie",
-        "price":  35
+        "price":  35,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Zenith vanilla/zenith blue",
-        "price":  34
+        "price":  34,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Vogue rouge/vogue night",
-        "price":  27
+        "price":  27,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Luscoius edp",
-        "price":  36
+        "price":  36,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Sugar me /mineral gold",
-        "price":  28
+        "price":  28,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Zaafran daloaate",
-        "price":  23
+        "price":  23,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Lattafa Nora",
-        "price":  27
+        "price":  27,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Fleure violette/Luminious gris/Love paris",
-        "price":  24
+        "price":  24,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Queens town/La voie/asdaf reem",
-        "price":  23
+        "price":  23,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Flower kiss",
-        "price":  22
+        "price":  22,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Elsatys dedication",
-        "price":  24
+        "price":  24,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Nudo exotic",
-        "price":  25
+        "price":  25,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Lattafa mayar cherry",
-        "price":  25
+        "price":  25,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Lattafa GMG mallow",
-        "price":  35
+        "price":  35,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Lattafa ameerat alarab",
-        "price":  25
+        "price":  25,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Forbidden love",
-        "price":  25
+        "price":  25,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Hambra athena",
-        "price":  26
+        "price":  26,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Hambra decadent dream",
-        "price":  28
+        "price":  28,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Paris vivre elsatys",
-        "price":  26
+        "price":  26,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Frag R2B2",
-        "price":  26
+        "price":  26,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Body splash",
-        "price":  10
+        "price":  10,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Hambra celeste",
-        "price":  26
+        "price":  26,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Frag reyane one in provence",
-        "price":  24
+        "price":  24,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Frag elsatys bloom",
-        "price":  26
+        "price":  26,
+        "use":  "perfume"
     },
     {
         "category":  "Perfumes",
         "name":  "Copy A perfumes",
-        "price":  40
+        "price":  40,
+        "use":  "perfume"
     },
     {
         "category":  "Floselek",
         "name":  "Floslek revita c moisturizing day",
-        "price":  28
+        "price":  28,
+        "use":  "face"
     },
     {
         "category":  "Floselek",
         "name":  "Floslek revita c regenerator nuit",
-        "price":  32
+        "price":  32,
+        "use":  "face"
     },
     {
         "category":  "Floselek",
         "name":  "Affrodita 5 peptide lift moisturizing cream",
-        "price":  38
+        "price":  38,
+        "use":  "face"
     },
     {
         "category":  "Floselek",
         "name":  "Calarya hair set",
-        "price":  32
+        "price":  32,
+        "use":  "hair"
     },
     {
         "category":  "Floselek",
         "name":  "Clarya Brightening",
-        "price":  29
+        "price":  29,
+        "use":  "face"
     },
     {
         "category":  "Floselek",
         "name":  "Clarya cleansing foam",
-        "price":  30
+        "price":  30,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Veracne serum 30 ml",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Hyaluronic acid serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Niacinomide 10% + Zn 30 ml",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Depiquatro serum 30 ml",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Hydra +urea 30 % 45 ml cream",
-        "price":  8
+        "price":  8,
+        "use":  "body"
     },
     {
         "category":  "Ecladerm",
         "name":  "RayoFilter 2",
-        "price":  10
+        "price":  10,
+        "use":  "sun"
     },
     {
         "category":  "Ecladerm",
         "name":  "Rayofilter Pigment Correct",
-        "price":  16
+        "price":  16,
+        "use":  "sun"
     },
     {
         "category":  "Ecladerm",
         "name":  "Eclasoap Peau Acneique",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Eclasoap Peau Seche",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Eclasoap Foam",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Hydraglycra cream",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Hydraglyra pea Acnaque",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Ecla mirelle deanser",
-        "price":  8
+        "price":  8,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Vit c serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Panthenol serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Dep AHA + C serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Phyto Retinal +C serum 30 ml",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Vit glow ace serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Phytacne serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Glycolic acid+HA serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Eclasoap peeling",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Lactic acid+HA serum",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     },
     {
         "category":  "Ecladerm",
         "name":  "Azeliac acid",
-        "price":  14
+        "price":  14,
+        "use":  "face"
     }
 ]
