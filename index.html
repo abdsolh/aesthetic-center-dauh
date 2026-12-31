@@ -80,17 +80,22 @@
         <article class="social-post">
           <h3 class="social-post-title" id="facebook-post-title">Facebook</h3>
           <div class="social-feed-frame social-feed-frame--facebook">
-            <iframe
-              id="facebook-feed"
-              title="Latest public posts from Dar Al Amal Aesthetic Center on Facebook"
-              src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FDarAlAmalAestheticCenter&amp;tabs=timeline&amp;width=500&amp;height=700&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=true&amp;show_facepile=false"
-              width="500"
-              height="700"
-              loading="lazy"
-              scrolling="no"
-              referrerpolicy="strict-origin-when-cross-origin"
-              style="border: 0; overflow: hidden">
-            </iframe>
+            <div class="facebook-post-list">
+              <a class="facebook-post-card" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/facebook-latest.jpg" alt="Dar Al Amal Aesthetic Center New Year 20% offer" loading="lazy" decoding="async">
+                <span class="facebook-post-copy">
+                  <strong id="facebook-latest-title">خصم 20% لاحتفالات السنة الجديدة</strong>
+                  <span id="facebook-latest-date">صالـح حتى 31 كانون الأول</span>
+                </span>
+              </a>
+              <a class="facebook-post-card" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/facebook-second.jpg" alt="Merry Christmas from Dar Al Amal Aesthetic Center" loading="lazy" decoding="async">
+                <span class="facebook-post-copy">
+                  <strong id="facebook-second-title">عيد ميلاد مجيد</strong>
+                  <span id="facebook-second-action">شاهدي المنشور على Facebook</span>
+                </span>
+              </a>
+            </div>
           </div>
           <a class="social-page-link" id="facebook-page-link" href="https://www.facebook.com/DarAlAmalAestheticCenter" target="_blank" rel="noopener noreferrer">Visit Facebook page</a>
         </article>
@@ -124,11 +129,6 @@
       "https://www.instagram.com/p/DhkopJ5O5NX/",
       "https://www.instagram.com/p/DhVrt_jOTSJ/"
     ];
-    const facebookPagePluginBaseUrl = "https://www.facebook.com/plugins/page.php?href="
-      + encodeURIComponent("https://www.facebook.com/DarAlAmalAestheticCenter");
-    let activeFacebookFeedWidth = 0;
-    let facebookResizeTimer;
-
     const siteName = {
       ar: "مركز دار الأمل للتجميل",
       en: "Dar Al Amal Aesthetic Center"
@@ -163,20 +163,6 @@
       processInstagramEmbed();
     }
 
-    function refreshFacebookFeed() {
-      const feed = document.getElementById("facebook-feed");
-      const feedContainer = document.querySelector(".social-feed-frame--facebook");
-      const width = Math.max(180, Math.min(500, Math.floor(feedContainer.clientWidth)));
-      if (width === activeFacebookFeedWidth) {
-        return;
-      }
-
-      activeFacebookFeedWidth = width;
-      feed.src = facebookPagePluginBaseUrl
-        + "&tabs=timeline&width=" + width + "&height=700&small_header=true"
-        + "&adapt_container_width=true&hide_cover=true&show_facepile=false";
-    }
-
     function setLang(lang) {
       const isArabic = lang === "ar";
       const brandName = isArabic ? siteName.ar : siteName.en;
@@ -201,9 +187,18 @@
         : "Instagram posts");
       document.getElementById("instagram-page-link").textContent = isArabic ? "زيارة صفحة Instagram" : "Visit Instagram page";
       document.getElementById("facebook-post-title").textContent = "Facebook";
-      document.getElementById("facebook-feed").title = isArabic
-        ? "أحدث المنشورات العامة لمركز دار الأمل للتجميل على Facebook"
-        : "Latest public posts from Dar Al Amal Aesthetic Center on Facebook";
+      document.getElementById("facebook-latest-title").textContent = isArabic
+        ? "خصم 20% لاحتفالات السنة الجديدة"
+        : "20% off for New Year celebrations";
+      document.getElementById("facebook-latest-date").textContent = isArabic
+        ? "صالح حتى 31 كانون الأول"
+        : "Valid until December 31";
+      document.getElementById("facebook-second-title").textContent = isArabic
+        ? "عيد ميلاد مجيد"
+        : "Merry Christmas";
+      document.getElementById("facebook-second-action").textContent = isArabic
+        ? "شاهدي المنشور على Facebook"
+        : "View post on Facebook";
       document.getElementById("facebook-page-link").textContent = isArabic ? "زيارة صفحة Facebook" : "Visit Facebook page";
       document.getElementById("nav-products").textContent = isArabic ? "المنتجات" : "Products";
       document.getElementById("nav-services").textContent = isArabic ? "الخدمات" : "Services";
@@ -242,11 +237,6 @@
 
     setLang(localStorage.getItem("lang") || "ar");
     renderInstagramPosts();
-    refreshFacebookFeed();
-    window.addEventListener("resize", function () {
-      window.clearTimeout(facebookResizeTimer);
-      facebookResizeTimer = window.setTimeout(refreshFacebookFeed, 200);
-    });
   </script>
 </body>
 </html>
