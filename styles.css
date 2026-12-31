@@ -620,6 +620,126 @@ button:focus-visible {
   flex: 0 0 auto;
 }
 
+.service-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+}
+
+.service-action {
+  min-width: 0;
+  margin-top: 0;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+
+.appointment-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #a77b22;
+  border-radius: 10px;
+  background: #fff8e8;
+  color: #805e19;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.appointment-button:hover {
+  transform: translateY(-1px);
+  background: #f8e9bf;
+}
+
+.calendar-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.appointment-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.appointment-dialog::backdrop {
+  background: rgba(42, 34, 28, 0.42);
+}
+
+.appointment-form {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 26px;
+}
+
+.appointment-form h2,
+.appointment-form p {
+  margin: 0;
+}
+
+.appointment-form h2 {
+  padding-inline-end: 28px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-accent-dark);
+}
+
+.appointment-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.appointment-form input,
+.appointment-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.appointment-close {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 21px;
+}
+
+.appointment-note,
+.appointment-error {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.appointment-error {
+  color: #a12e3c;
+}
+
 .back-link {
   border: 1px solid var(--color-border);
   background: var(--color-surface);

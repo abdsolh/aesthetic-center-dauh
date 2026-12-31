@@ -39,6 +39,28 @@
     </div>
   </main>
 
+  <dialog class="appointment-dialog" id="appointment-dialog" aria-labelledby="appointment-title">
+    <form class="appointment-form" id="appointment-form">
+      <button class="appointment-close" id="appointment-close" type="button" aria-label="Close">×</button>
+      <h2 id="appointment-title">حجز موعد</h2>
+      <p id="appointment-service"></p>
+      <label>
+        <span id="appointment-date-label">اليوم</span>
+        <input id="appointment-date" name="date" type="date" required>
+      </label>
+      <label>
+        <span id="appointment-time-label">الوقت</span>
+        <select id="appointment-time" name="time" required></select>
+      </label>
+      <p class="appointment-note" id="appointment-note">الاثنين إلى السبت، من 8:30 صباحًا إلى 3:30 مساءً.</p>
+      <p class="appointment-error" id="appointment-error" role="alert"></p>
+      <button class="whatsapp-link" type="submit">
+        <svg class="whatsapp-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.4Zm-8.4 18.2c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.8 9.8 0 0 1 2.2 11.8c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.5-4.4 9.9-9.9 9.9Zm5.4-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.6.3-.5.9-1.7.1-.2.1-.4 0-.6l-1-2.4c-.3-.7-.6-.6-.8-.6H7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.9.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.3-.4-.5-.7-.7Z"/></svg>
+        <span id="appointment-submit-label">إرسال الطلب عبر واتساب</span>
+      </button>
+    </form>
+  </dialog>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-details">
@@ -66,6 +88,7 @@
       ar: "مركز دار الأمل للتجميل",
       en: "Dar Al Amal Aesthetic Center"
     };
+    let selectedService = null;
 
     const services = [
       { ar: "جهاز سافير لإزالة الشعر لكامل الجسم", en: "Sapphire Machine – Full Body Laser", price: 75, img: "images/laserremovefullbody.jpg" },
@@ -105,9 +128,9 @@
         const price = currentLang === "ar"
           ? `${service.from ? "ابتداءً من " : ""}${service.price}$`
           : `${service.from ? "From " : ""}$${service.price}`;
-        const message = currentLang === "ar"
-          ? `مرحبا، أود حجز موعد لخدمة: ${service.ar}`
-          : `Hello, I would like to schedule an appointment for: ${service.en}`;
+        const agentMessage = currentLang === "ar"
+          ? `مرحبا، أود الاستفسار عن خدمة: ${service.ar}`
+          : `Hello, I would like to ask about the service: ${service.en}`;
         const card = document.createElement("article");
         card.className = "catalog-card";
         card.innerHTML = `
@@ -117,13 +140,97 @@
           <div class="card-content">
             <h2>${name}</h2>
             <p class="card-price">${price}</p>
-            <a class="whatsapp-link" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">
-              <svg class="whatsapp-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.4Zm-8.4 18.2c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.8 9.8 0 0 1 2.2 11.8c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.5-4.4 9.9-9.9 9.9Zm5.4-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.6.3-.5.9-1.7.1-.2.1-.4 0-.6l-1-2.4c-.3-.7-.6-.6-.8-.6H7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.9.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.3-.4-.5-.7-.7Z"/></svg>
-              <span>${currentLang === "ar" ? "احجز موعدًا" : "Schedule appointment"}</span>
-            </a>
+            <div class="service-actions">
+              <a class="whatsapp-link service-action" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(agentMessage)}" target="_blank" rel="noopener noreferrer">
+                <svg class="whatsapp-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.4Zm-8.4 18.2c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.8 9.8 0 0 1 2.2 11.8c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.5-4.4 9.9-9.9 9.9Zm5.4-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.6.3-.5.9-1.7.1-.2.1-.4 0-.6l-1-2.4c-.3-.7-.6-.6-.8-.6H7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.9.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.3-.4-.5-.7-.7Z"/></svg>
+                <span>${currentLang === "ar" ? "تحدث مع وكيل" : "Talk to an agent"}</span>
+              </a>
+              <button class="appointment-button service-action" type="button" data-service-index="${services.indexOf(service)}">
+                <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3"/></svg>
+                <span>${currentLang === "ar" ? "حجز موعد" : "Schedule appointment"}</span>
+              </button>
+            </div>
           </div>`;
         container.appendChild(card);
       });
+      container.querySelectorAll("[data-service-index]").forEach((button) => {
+        button.addEventListener("click", () => openAppointment(services[Number(button.dataset.serviceIndex)]));
+      });
+    }
+
+    function localDateValue(date) {
+      const offset = date.getTimezoneOffset() * 60000;
+      return new Date(date.getTime() - offset).toISOString().slice(0, 10);
+    }
+
+    function openAppointment(service) {
+      selectedService = service;
+      const dialog = document.getElementById("appointment-dialog");
+      const dateInput = document.getElementById("appointment-date");
+      dateInput.min = localDateValue(new Date());
+      dateInput.value = "";
+      document.getElementById("appointment-time").selectedIndex = 0;
+      document.getElementById("appointment-error").textContent = "";
+      document.getElementById("appointment-service").textContent =
+        currentLang === "ar" ? service.ar : service.en;
+      dialog.showModal();
+    }
+
+    function validateAppointmentDate() {
+      const input = document.getElementById("appointment-date");
+      if (!input.value) return true;
+      const isSunday = new Date(`${input.value}T12:00:00`).getDay() === 0;
+      const message = currentLang === "ar"
+        ? "المواعيد متاحة من الاثنين إلى السبت."
+        : "Appointments are available Monday through Saturday.";
+      input.setCustomValidity(isSunday ? message : "");
+      document.getElementById("appointment-error").textContent = isSunday ? message : "";
+      return !isSunday;
+    }
+
+    function populateAppointmentTimes() {
+      const select = document.getElementById("appointment-time");
+      select.replaceChildren();
+      select.appendChild(new Option(currentLang === "ar" ? "اختر الوقت" : "Choose a time", ""));
+      for (let minutes = 8 * 60 + 30; minutes <= 15 * 60 + 30; minutes += 30) {
+        const hours = Math.floor(minutes / 60);
+        const mins = String(minutes % 60).padStart(2, "0");
+        const label = `${hours > 12 ? hours - 12 : hours}:${mins} ${hours >= 12 ? "PM" : "AM"}`;
+        select.appendChild(new Option(label, `${String(hours).padStart(2, "0")}:${mins}`));
+      }
+    }
+
+    function submitAppointment(event) {
+      event.preventDefault();
+      if (!selectedService || !validateAppointmentDate()) {
+        document.getElementById("appointment-form").reportValidity();
+        return;
+      }
+      const date = document.getElementById("appointment-date").value;
+      const time = document.getElementById("appointment-time").value;
+      if (!date || !time) {
+        document.getElementById("appointment-form").reportValidity();
+        return;
+      }
+      const formattedDate = new Intl.DateTimeFormat(currentLang === "ar" ? "ar-LB" : "en-LB", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "Asia/Beirut"
+      }).format(new Date(`${date}T12:00:00`));
+      const formattedTime = new Intl.DateTimeFormat(currentLang === "ar" ? "ar-LB" : "en-LB", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Beirut"
+      }).format(new Date(`${date}T${time}:00`));
+      const serviceName = currentLang === "ar" ? selectedService.ar : selectedService.en;
+      const message = currentLang === "ar"
+        ? `مرحبا، أود طلب موعد لخدمة: ${serviceName}\nاليوم: ${formattedDate}\nالوقت: ${formattedTime}\nأرجو تأكيد الموعد.`
+        : `Hello, I would like to request an appointment for: ${serviceName}\nDate: ${formattedDate}\nTime: ${formattedTime}\nPlease confirm the appointment.`;
+      document.getElementById("appointment-dialog").close();
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     }
 
     function setLang(lang) {
@@ -146,6 +253,21 @@
       document.getElementById("nav-products").textContent = isArabic ? "المنتجات" : "Products";
       document.getElementById("nav-services").textContent = isArabic ? "الخدمات" : "Services";
       document.getElementById("back-link").textContent = isArabic ? "استكشف المنتجات" : "Explore products";
+      document.getElementById("appointment-title").textContent = isArabic ? "حجز موعد" : "Schedule appointment";
+      document.getElementById("appointment-date-label").textContent = isArabic ? "اليوم" : "Date";
+      document.getElementById("appointment-time-label").textContent = isArabic ? "الوقت" : "Time";
+      document.getElementById("appointment-note").textContent = isArabic
+        ? "الاثنين إلى السبت، من 8:30 صباحًا إلى 3:30 مساءً."
+        : "Monday through Saturday, 8:30 AM to 3:30 PM.";
+      document.getElementById("appointment-submit-label").textContent = isArabic
+        ? "إرسال الطلب عبر واتساب"
+        : "Send request via WhatsApp";
+      document.getElementById("appointment-close").setAttribute("aria-label", isArabic ? "إغلاق" : "Close");
+      if (selectedService) {
+        document.getElementById("appointment-service").textContent = isArabic ? selectedService.ar : selectedService.en;
+      }
+      populateAppointmentTimes();
+      validateAppointmentDate();
       document.getElementById("footer-address").textContent = isArabic
         ? "لبنان، بعلبك، مستشفى دار الأمل الجامعي"
         : "Address Lebanon Baalbeck, Dar Alamal University Hospital";
@@ -164,6 +286,11 @@
       renderServices();
     }
 
+    document.getElementById("appointment-close").addEventListener("click", () => {
+      document.getElementById("appointment-dialog").close();
+    });
+    document.getElementById("appointment-date").addEventListener("change", validateAppointmentDate);
+    document.getElementById("appointment-form").addEventListener("submit", submitAppointment);
     setLang(currentLang);
   </script>
 </body>
